@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2: Design for Fundamental Stresses (slides)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&amp;display=swap">
+<style>
+*{margin:0}
+ul,ol{margin:0}
+
+:root{--green:#2f6b4f;--deep:#123f2c;--pale:#eef4e4;--paper:#fdfefb;--ink:#1f2a24;--soft:#46554c;--gold:#d9c27e;--load:#b3261e;--ten:#1f5fa8;--com:#a35200;--tint:#dfecdc}
+body{font-family:'Roboto',Arial,sans-serif;color:#1f2a24}
+section{background:#eef4e4;padding:128px;display:flex;flex-direction:column;gap:32px;counter-increment:page;color:#1f2a24;font-family:'Roboto',Arial,sans-serif}
+.dark{background:#123f2c;color:#eef4e4}
+.grid{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.bar{position:absolute;left:0;top:0;width:1920px;height:72px;box-sizing:border-box;padding:0 128px;background:#2f6b4f;display:flex;justify-content:space-between;align-items:center}
+.bar p{font-size:26px;line-height:1.2;color:#fdfefb}
+.bar .course{font-weight:700}
+.bar .step{font-weight:700;color:#f0dfa6}
+.pg{position:absolute;right:48px;top:20px}
+h2{font-size:60px;font-weight:300;line-height:1.15;color:#26362d}
+.dark h2{color:#fdfefb}
+h3{font-size:40px;font-weight:400;line-height:1.2;color:#26362d}
+p{font-size:32px;line-height:1.4}
+ul,ol{font-size:32px;line-height:1.4}
+li{margin-bottom:12px}
+.row{display:flex;flex-direction:row;gap:32px;height:690px}
+.card{background:#fdfefb;border:2px solid #3f7d60;border-radius:14px;padding:38px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px}
+.f1{flex:1}
+.fig{position:relative}
+.fig svg{position:absolute;left:0;top:0}
+.lab{position:absolute;margin:0;white-space:nowrap;font-size:28px;line-height:34px}
+.mid{text-align:center}
+.eq{font-size:60px;line-height:1.2;color:#1d5a40;font-weight:400}
+.eq2{font-size:40px;line-height:1.3;color:#1d5a40;font-weight:400}
+.small{font-size:26px;line-height:1.35;color:#46554c}
+.load{color:#b3261e;font-weight:500}
+.ten{color:#1f5fa8;font-weight:500}
+.com{color:#a35200;font-weight:500}
+.key{background:#2f6b4f;border-radius:14px;padding:28px 38px;box-sizing:border-box}
+.key p{color:#fdfefb;font-size:32px}
+.key .big{font-size:40px;line-height:1.3}
+.show{opacity:0}
+.show.visible{opacity:1}
+.wk::after{content:'  |  ' counter(page)}
+.roomy .card p{font-size:36px}
+.roomy .card .eq{font-size:64px}
+.roomy .card .eq2{font-size:42px}
+.roomy .card .lab{font-size:28px}
+.roomy .card .small{font-size:28px}
+table{font-size:30px;color:#1f2a24}
+
+.gl{background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIHZpZXdCb3g9IjAgMCAxOTIwIDEwODAiPjxwYXRoIGQ9Ik0wIDBWMTA4ME00OCAwVjEwODBNOTYgMFYxMDgwTTE0NCAwVjEwODBNMTkyIDBWMTA4ME0yNDAgMFYxMDgwTTI4OCAwVjEwODBNMzM2IDBWMTA4ME0zODQgMFYxMDgwTTQzMiAwVjEwODBNNDgwIDBWMTA4ME01MjggMFYxMDgwTTU3NiAwVjEwODBNNjI0IDBWMTA4ME02NzIgMFYxMDgwTTcyMCAwVjEwODBNNzY4IDBWMTA4ME04MTYgMFYxMDgwTTg2NCAwVjEwODBNOTEyIDBWMTA4ME05NjAgMFYxMDgwTTEwMDggMFYxMDgwTTEwNTYgMFYxMDgwTTExMDQgMFYxMDgwTTExNTIgMFYxMDgwTTEyMDAgMFYxMDgwTTEyNDggMFYxMDgwTTEyOTYgMFYxMDgwTTEzNDQgMFYxMDgwTTEzOTIgMFYxMDgwTTE0NDAgMFYxMDgwTTE0ODggMFYxMDgwTTE1MzYgMFYxMDgwTTE1ODQgMFYxMDgwTTE2MzIgMFYxMDgwTTE2ODAgMFYxMDgwTTE3MjggMFYxMDgwTTE3NzYgMFYxMDgwTTE4MjQgMFYxMDgwTTE4NzIgMFYxMDgwTTE5MjAgMFYxMDgwTTAgLTEyMTkuNEwxOTIwIC0xMTAuOU0wIC0xMTYzLjlMMTkyMCAtNTUuNE0wIC0xMTA4LjVMMTkyMCAwLjBNMCAtMTA1My4xTDE5MjAgNTUuNE0wIC05OTcuN0wxOTIwIDExMC45TTAgLTk0Mi4yTDE5MjAgMTY2LjNNMCAtODg2LjhMMTkyMCAyMjEuN00wIC04MzEuNEwxOTIwIDI3Ny4xTTAgLTc3Ni4wTDE5MjAgMzMyLjZNMCAtNzIwLjVMMTkyMCAzODguME0wIC02NjUuMUwxOTIwIDQ0My40TTAgLTYwOS43TDE5MjAgNDk4LjhNMCAtNTU0LjNMMTkyMCA1NTQuM00wIC00OTguOEwxOTIwIDYwOS43TTAgLTQ0My40TDE5MjAgNjY1LjFNMCAtMzg4LjBMMTkyMCA3MjAuNU0wIC0zMzIuNkwxOTIwIDc3Ni4wTTAgLTI3Ny4xTDE5MjAgODMxLjRNMCAtMjIxLjdMMTkyMCA4ODYuOE0wIC0xNjYuM0wxOTIwIDk0Mi4yTTAgLTExMC45TDE5MjAgOTk3LjdNMCAtNTUuNEwxOTIwIDEwNTMuMU0wIDAuMEwxOTIwIDExMDguNU0wIDU1LjRMMTkyMCAxMTYzLjlNMCAxMTAuOUwxOTIwIDEyMTkuNE0wIDE2Ni4zTDE5MjAgMTI3NC44TTAgMjIxLjdMMTkyMCAxMzMwLjJNMCAyNzcuMUwxOTIwIDEzODUuNk0wIDMzMi42TDE5MjAgMTQ0MS4xTTAgMzg4LjBMMTkyMCAxNDk2LjVNMCA0NDMuNEwxOTIwIDE1NTEuOU0wIDQ5OC44TDE5MjAgMTYwNy4zTTAgNTU0LjNMMTkyMCAxNjYyLjhNMCA2MDkuN0wxOTIwIDE3MTguMk0wIDY2NS4xTDE5MjAgMTc3My42TTAgNzIwLjVMMTkyMCAxODI5LjBNMCA3NzYuMEwxOTIwIDE4ODQuNU0wIDgzMS40TDE5MjAgMTkzOS45TTAgODg2LjhMMTkyMCAxOTk1LjNNMCA5NDIuMkwxOTIwIDIwNTAuN00wIDk5Ny43TDE5MjAgMjEwNi4yTTAgMTA1My4xTDE5MjAgMjE2MS42TTAgMTEwOC41TDE5MjAgMjIxNy4wTTAgMC4wTDE5MjAgLTExMDguNU0wIDU1LjRMMTkyMCAtMTA1My4xTTAgMTEwLjlMMTkyMCAtOTk3LjdNMCAxNjYuM0wxOTIwIC05NDIuMk0wIDIyMS43TDE5MjAgLTg4Ni44TTAgMjc3LjFMMTkyMCAtODMxLjRNMCAzMzIuNkwxOTIwIC03NzYuME0wIDM4OC4wTDE5MjAgLTcyMC41TTAgNDQzLjRMMTkyMCAtNjY1LjFNMCA0OTguOEwxOTIwIC02MDkuN00wIDU1NC4zTDE5MjAgLTU1NC4zTTAgNjA5LjdMMTkyMCAtNDk4LjhNMCA2NjUuMUwxOTIwIC00NDMuNE0wIDcyMC41TDE5MjAgLTM4OC4wTTAgNzc2LjBMMTkyMCAtMzMyLjZNMCA4MzEuNEwxOTIwIC0yNzcuMU0wIDg4Ni44TDE5MjAgLTIyMS43TTAgOTQyLjJMMTkyMCAtMTY2LjNNMCA5OTcuN0wxOTIwIC0xMTAuOU0wIDEwNTMuMUwxOTIwIC01NS40TTAgMTEwOC41TDE5MjAgMC4wTTAgMTE2My45TDE5MjAgNTUuNE0wIDEyMTkuNEwxOTIwIDExMC45TTAgMTI3NC44TDE5MjAgMTY2LjNNMCAxMzMwLjJMMTkyMCAyMjEuN00wIDEzODUuNkwxOTIwIDI3Ny4xTTAgMTQ0MS4xTDE5MjAgMzMyLjZNMCAxNDk2LjVMMTkyMCAzODguME0wIDE1NTEuOUwxOTIwIDQ0My40TTAgMTYwNy4zTDE5MjAgNDk4LjhNMCAxNjYyLjhMMTkyMCA1NTQuM00wIDE3MTguMkwxOTIwIDYwOS43TTAgMTc3My42TDE5MjAgNjY1LjFNMCAxODI5LjBMMTkyMCA3MjAuNU0wIDE4ODQuNUwxOTIwIDc3Ni4wTTAgMTkzOS45TDE5MjAgODMxLjRNMCAxOTk1LjNMMTkyMCA4ODYuOE0wIDIwNTAuN0wxOTIwIDk0Mi4yTTAgMjEwNi4yTDE5MjAgOTk3LjdNMCAyMTYxLjZMMTkyMCAxMDUzLjFNMCAyMjE3LjBMMTkyMCAxMTA4LjVNMCAyMjcyLjVMMTkyMCAxMTYzLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5ZGZjZCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48L3N2Zz4=)}
+.gd{background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIHZpZXdCb3g9IjAgMCAxOTIwIDEwODAiPjxwYXRoIGQ9Ik0wIDBWMTA4ME00OCAwVjEwODBNOTYgMFYxMDgwTTE0NCAwVjEwODBNMTkyIDBWMTA4ME0yNDAgMFYxMDgwTTI4OCAwVjEwODBNMzM2IDBWMTA4ME0zODQgMFYxMDgwTTQzMiAwVjEwODBNNDgwIDBWMTA4ME01MjggMFYxMDgwTTU3NiAwVjEwODBNNjI0IDBWMTA4ME02NzIgMFYxMDgwTTcyMCAwVjEwODBNNzY4IDBWMTA4ME04MTYgMFYxMDgwTTg2NCAwVjEwODBNOTEyIDBWMTA4ME05NjAgMFYxMDgwTTEwMDggMFYxMDgwTTEwNTYgMFYxMDgwTTExMDQgMFYxMDgwTTExNTIgMFYxMDgwTTEyMDAgMFYxMDgwTTEyNDggMFYxMDgwTTEyOTYgMFYxMDgwTTEzNDQgMFYxMDgwTTEzOTIgMFYxMDgwTTE0NDAgMFYxMDgwTTE0ODggMFYxMDgwTTE1MzYgMFYxMDgwTTE1ODQgMFYxMDgwTTE2MzIgMFYxMDgwTTE2ODAgMFYxMDgwTTE3MjggMFYxMDgwTTE3NzYgMFYxMDgwTTE4MjQgMFYxMDgwTTE4NzIgMFYxMDgwTTE5MjAgMFYxMDgwTTAgLTEyMTkuNEwxOTIwIC0xMTAuOU0wIC0xMTYzLjlMMTkyMCAtNTUuNE0wIC0xMTA4LjVMMTkyMCAwLjBNMCAtMTA1My4xTDE5MjAgNTUuNE0wIC05OTcuN0wxOTIwIDExMC45TTAgLTk0Mi4yTDE5MjAgMTY2LjNNMCAtODg2LjhMMTkyMCAyMjEuN00wIC04MzEuNEwxOTIwIDI3Ny4xTTAgLTc3Ni4wTDE5MjAgMzMyLjZNMCAtNzIwLjVMMTkyMCAzODguME0wIC02NjUuMUwxOTIwIDQ0My40TTAgLTYwOS43TDE5MjAgNDk4LjhNMCAtNTU0LjNMMTkyMCA1NTQuM00wIC00OTguOEwxOTIwIDYwOS43TTAgLTQ0My40TDE5MjAgNjY1LjFNMCAtMzg4LjBMMTkyMCA3MjAuNU0wIC0zMzIuNkwxOTIwIDc3Ni4wTTAgLTI3Ny4xTDE5MjAgODMxLjRNMCAtMjIxLjdMMTkyMCA4ODYuOE0wIC0xNjYuM0wxOTIwIDk0Mi4yTTAgLTExMC45TDE5MjAgOTk3LjdNMCAtNTUuNEwxOTIwIDEwNTMuMU0wIDAuMEwxOTIwIDExMDguNU0wIDU1LjRMMTkyMCAxMTYzLjlNMCAxMTAuOUwxOTIwIDEyMTkuNE0wIDE2Ni4zTDE5MjAgMTI3NC44TTAgMjIxLjdMMTkyMCAxMzMwLjJNMCAyNzcuMUwxOTIwIDEzODUuNk0wIDMzMi42TDE5MjAgMTQ0MS4xTTAgMzg4LjBMMTkyMCAxNDk2LjVNMCA0NDMuNEwxOTIwIDE1NTEuOU0wIDQ5OC44TDE5MjAgMTYwNy4zTTAgNTU0LjNMMTkyMCAxNjYyLjhNMCA2MDkuN0wxOTIwIDE3MTguMk0wIDY2NS4xTDE5MjAgMTc3My42TTAgNzIwLjVMMTkyMCAxODI5LjBNMCA3NzYuMEwxOTIwIDE4ODQuNU0wIDgzMS40TDE5MjAgMTkzOS45TTAgODg2LjhMMTkyMCAxOTk1LjNNMCA5NDIuMkwxOTIwIDIwNTAuN00wIDk5Ny43TDE5MjAgMjEwNi4yTTAgMTA1My4xTDE5MjAgMjE2MS42TTAgMTEwOC41TDE5MjAgMjIxNy4wTTAgMC4wTDE5MjAgLTExMDguNU0wIDU1LjRMMTkyMCAtMTA1My4xTTAgMTEwLjlMMTkyMCAtOTk3LjdNMCAxNjYuM0wxOTIwIC05NDIuMk0wIDIyMS43TDE5MjAgLTg4Ni44TTAgMjc3LjFMMTkyMCAtODMxLjRNMCAzMzIuNkwxOTIwIC03NzYuME0wIDM4OC4wTDE5MjAgLTcyMC41TTAgNDQzLjRMMTkyMCAtNjY1LjFNMCA0OTguOEwxOTIwIC02MDkuN00wIDU1NC4zTDE5MjAgLTU1NC4zTTAgNjA5LjdMMTkyMCAtNDk4LjhNMCA2NjUuMUwxOTIwIC00NDMuNE0wIDcyMC41TDE5MjAgLTM4OC4wTTAgNzc2LjBMMTkyMCAtMzMyLjZNMCA4MzEuNEwxOTIwIC0yNzcuMU0wIDg4Ni44TDE5MjAgLTIyMS43TTAgOTQyLjJMMTkyMCAtMTY2LjNNMCA5OTcuN0wxOTIwIC0xMTAuOU0wIDEwNTMuMUwxOTIwIC01NS40TTAgMTEwOC41TDE5MjAgMC4wTTAgMTE2My45TDE5MjAgNTUuNE0wIDEyMTkuNEwxOTIwIDExMC45TTAgMTI3NC44TDE5MjAgMTY2LjNNMCAxMzMwLjJMMTkyMCAyMjEuN00wIDEzODUuNkwxOTIwIDI3Ny4xTTAgMTQ0MS4xTDE5MjAgMzMyLjZNMCAxNDk2LjVMMTkyMCAzODguME0wIDE1NTEuOUwxOTIwIDQ0My40TTAgMTYwNy4zTDE5MjAgNDk4LjhNMCAxNjYyLjhMMTkyMCA1NTQuM00wIDE3MTguMkwxOTIwIDYwOS43TTAgMTc3My42TDE5MjAgNjY1LjFNMCAxODI5LjBMMTkyMCA3MjAuNU0wIDE4ODQuNUwxOTIwIDc3Ni4wTTAgMTkzOS45TDE5MjAgODMxLjRNMCAxOTk1LjNMMTkyMCA4ODYuOE0wIDIwNTAuN0wxOTIwIDk0Mi4yTTAgMjEwNi4yTDE5MjAgOTk3LjdNMCAyMTYxLjZMMTkyMCAxMDUzLjFNMCAyMjE3LjBMMTkyMCAxMTA4LjVNMCAyMjcyLjVMMTkyMCAxMTYzLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJmNmI0ZiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48L3N2Zz4=)}
+html,body{height:100%;overflow:hidden;background:#123f2c}
+#view{position:absolute;left:0;right:0;top:0;bottom:48px;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#stage section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+#stage section{z-index:0;isolation:isolate} .grid{z-index:-1} sub,sup{line-height:0}
+#stage section.off{display:none}
+h1,h2,h3{font-weight:400} h2{font-weight:300}
+table{border-collapse:collapse;table-layout:fixed;line-height:1.3}
+th,td{padding:.35em .5em;text-align:left;vertical-align:top;border-bottom:2px solid #dde5da;font-weight:400}
+th{background:#eef1ec;color:#46554c}
+#nav{position:absolute;left:0;right:0;bottom:0;height:48px;display:flex;align-items:center;justify-content:center;gap:12px;background:#2f6b4f;color:#fdfefb;font:500 16px Roboto,Arial,sans-serif}
+#nav button{min-width:44px;height:36px;padding:0 14px;border:1px solid #9fc4aa;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+#nav button:hover{background:#123f2c} #nav button:focus-visible{outline:3px solid #f0dfa6} #nav button:disabled{opacity:.45;cursor:default}
+#n{min-width:72px;text-align:center}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible}#nav{display:none}#view,#stage{position:static;transform:none!important;overflow:visible;height:auto}#stage section,#stage section.off{display:flex;position:relative;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.show{opacity:1!important}}
+</style>
+</head>
+<body>
+<div id="view"><div id="stage">
+<section id="cover" aria-label="Slide 1 of 26" style="counter-reset:page 0" class="dark">
+<div class="grid gd"></div>
+<svg aria-label="A crane-like boom made of six equal triangles climbing to the right, drawn on isometric grid lines" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><path d="M1104.0 859.1L1296.0 748.2L1488.0 637.4L1680.0 526.5M1104.0 637.4L1296.0 526.5L1488.0 415.7L1680.0 304.8M1104.0 859.1L1104.0 637.4M1296.0 748.2L1296.0 526.5M1488.0 637.4L1488.0 415.7M1680.0 526.5L1680.0 304.8M1104.0 637.4L1296.0 748.2M1296.0 526.5L1488.0 637.4M1488.0 415.7L1680.0 526.5" fill="none" stroke="#f3f0dc" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/><circle cx="1104.0" cy="859.1" r="15" fill="#123f2c" stroke="#d9c27e" stroke-width="8"/><circle cx="1296.0" cy="748.2" r="15" fill="#123f2c" stroke="#d9c27e" stroke-width="8"/><circle cx="1488.0" cy="637.4" r="15" fill="#123f2c" stroke="#d9c27e" stroke-width="8"/><circle cx="1680.0" cy="526.5" r="15" fill="#123f2c" stroke="#d9c27e" stroke-width="8"/><circle cx="1104.0" cy="637.4" r="15" fill="#123f2c" stroke="#d9c27e" stroke-width="8"/><circle cx="1296.0" cy="526.5" r="15" fill="#123f2c" stroke="#d9c27e" stroke-width="8"/><circle cx="1488.0" cy="415.7" r="15" fill="#123f2c" stroke="#d9c27e" stroke-width="8"/><circle cx="1680.0" cy="304.8" r="15" fill="#123f2c" stroke="#d9c27e" stroke-width="8"/></svg>
+<p style="font-size:32px;font-weight:700;color:#d9c27e;width:900px">MEGR 2157 Sophomore Design, Week 2</p>
+<div style="position:absolute;left:128px;top:330px;width:900px;display:flex;flex-direction:column;gap:36px">
+<h1 style="font-size:108px;font-weight:300;line-height:1.08;color:#fdfefb">Design for Fundamental Stresses</h1>
+<p style="font-size:40px;line-height:1.35;color:#dfecdc">Triangles in tension and compression, from criteria to cross-section</p>
+</div>
+<p style="position:absolute;left:128px;top:880px;width:800px;font-size:32px;color:#dfecdc">Dr. Terence J. Fagan, Spring 2027</p>
+
+</section>
+<section id="path" aria-label="Slide 2 of 26" style="counter-reset:page 1" class="">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Design pathway</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>The design pathway: from criteria to a cross-section</h2>
+<div style="display:flex;flex-direction:row;align-items:center"><div class="card" style="width:368px;height:540px;padding:34px"><h3>1. Criteria</h3><p style="height:92px">What must it do, and within what limits?</p><div class="fig" style="width:292px;height:170px"><svg aria-label="Three given points and a load, no bars yet" width="292" height="170" viewBox="0 0 292 170"><line x1="150.0" y1="2.0" x2="150.0" y2="26.0" stroke="#b3261e" stroke-width="6"/><polygon points="150.0,46.0 140.0,26.0 160.0,26.0" fill="#b3261e"/><circle cx="60" cy="130" r="10" fill="#1f2a24"/><circle cx="240" cy="130" r="10" fill="#1f2a24"/><circle cx="150" cy="60" r="10" fill="#1f2a24"/><line x1="60.0" y1="154.0" x2="240.0" y2="154.0" stroke="#7d8d83" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 7"/></svg>
+</div><p style="color:#1d5a40;font-weight:500">Loads, points,<br>safety factor</p></div><svg aria-hidden="true" width="64" height="24" viewBox="0 0 64 24" style="align-self:center;flex:none"><path d="M8 12H46" stroke="#2f6b4f" stroke-width="4"/><path d="M58 12L42 4V20Z" fill="#2f6b4f"/></svg><div class="card" style="width:368px;height:540px;padding:34px"><h3>2. Sketch</h3><p style="height:92px">What shape holds?</p><div class="fig" style="width:292px;height:170px"><svg aria-label="The points joined into a triangle" width="292" height="170" viewBox="0 0 292 170"><line x1="60" y1="130" x2="240" y2="130" stroke="#2f6b4f" stroke-width="11" stroke-linecap="round"/><line x1="60" y1="130" x2="150" y2="24" stroke="#2f6b4f" stroke-width="11" stroke-linecap="round"/><line x1="150" y1="24" x2="240" y2="130" stroke="#2f6b4f" stroke-width="11" stroke-linecap="round"/><circle cx="60" cy="130" r="9" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="240" cy="130" r="9" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="150" cy="24" r="9" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/></svg>
+</div><p style="color:#1d5a40;font-weight:500">Triangles,<br>then M = 0</p></div><svg aria-hidden="true" width="64" height="24" viewBox="0 0 64 24" style="align-self:center;flex:none"><path d="M8 12H46" stroke="#2f6b4f" stroke-width="4"/><path d="M58 12L42 4V20Z" fill="#2f6b4f"/></svg><div class="card" style="width:368px;height:540px;padding:34px"><h3>3. Model</h3><p style="height:92px">How much force is in each bar?</p><div class="fig" style="width:292px;height:170px"><svg aria-label="The triangle with a load and two reactions" width="292" height="170" viewBox="0 0 292 170"><line x1="60" y1="120" x2="240" y2="120" stroke="#1f5fa8" stroke-width="11" stroke-linecap="round"/><line x1="60" y1="120" x2="150" y2="56" stroke="#a35200" stroke-width="11" stroke-linecap="round"/><line x1="150" y1="56" x2="240" y2="120" stroke="#a35200" stroke-width="11" stroke-linecap="round"/><line x1="150.0" y1="2.0" x2="150.0" y2="22.0" stroke="#b3261e" stroke-width="6"/><polygon points="150.0,42.0 140.0,22.0 160.0,22.0" fill="#b3261e"/><line x1="60.0" y1="168.0" x2="60.0" y2="152.0" stroke="#1f5fa8" stroke-width="6"/><polygon points="60.0,134.0 69.0,152.0 51.0,152.0" fill="#1f5fa8"/><line x1="240.0" y1="168.0" x2="240.0" y2="152.0" stroke="#1f5fa8" stroke-width="6"/><polygon points="240.0,134.0 249.0,152.0 231.0,152.0" fill="#1f5fa8"/><circle cx="60" cy="120" r="9" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="240" cy="120" r="9" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="150" cy="56" r="9" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/></svg>
+</div><p style="color:#1d5a40;font-weight:500">Statics: ΣF = 0<br>and ΣM = 0</p></div><svg aria-hidden="true" width="64" height="24" viewBox="0 0 64 24" style="align-self:center;flex:none"><path d="M8 12H46" stroke="#2f6b4f" stroke-width="4"/><path d="M58 12L42 4V20Z" fill="#2f6b4f"/></svg><div class="card" style="width:368px;height:540px;padding:34px"><h3>4. Size</h3><p style="height:92px">How much area does each bar need?</p><div class="fig" style="width:292px;height:170px"><svg aria-label="A bar cut to show its cross-sectional area" width="292" height="170" viewBox="0 0 292 170"><rect x="40" y="64" width="170" height="70" fill="#cfe3d3" stroke="#1f2a24" stroke-width="3"/><polygon points="210,64 246,36 246,106 210,134" fill="#d9c27e" stroke="#1f2a24" stroke-width="4"/><polygon points="40,64 76,36 246,36 210,64" fill="#e6f1e6" stroke="#1f2a24" stroke-width="3"/></svg>
+</div><p style="color:#1d5a40;font-weight:500">Solids meets<br>strength</p></div></div>
+<div class="key"><p class="big">Misses a criterion, or too heavy? Go back to the sketch and run it again.</p></div>
+
+</section>
+<section id="criteria" aria-label="Slide 3 of 26" style="counter-reset:page 2" class="">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Step 1: Criteria</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>Write the criteria before you draw anything</h2>
+<div class="row" style="height:540px"><div class="card" style="width:930px"><h3>Must meet: pass or fail</h3><ul style="padding-left:40px"><li>Carry P up at C and P down at D, 20 to 30 kN</li><li>Connect the given points: a = 0.4 m, b = 0.3 m</li><li>Pin at A, roller at B</li><li>Safety factor of 3.5 on bars and 4 on pins</li><li>Same cross-section for every bar, same size for every pin</li></ul></div>
+<div class="card f1"><h3>Compare by: less is better</h3><ul style="padding-left:40px"><li><b>Bars and joints</b><br>You see it in step 2</li><li><b>Largest bar force</b><br>You find it in step 3</li><li><b>Total weight</b><br>You calculate it in step 4</li></ul></div></div>
+<div class="key"><p class="big">Criteria are how you defend a design. Without them, every triangle looks fine.</p></div>
+
+</section>
+<section id="holds" aria-label="Slide 4 of 26" style="counter-reset:page 3" class="">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Step 2: Sketch</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>Push on both: the square folds, the triangle holds</h2>
+<div class="row"><div class="card f1" style="align-items:center"><div class="fig" style="width:560px;height:450px"><svg aria-label="A square of four pinned bars leans over when pushed at its top corner" width="560" height="450" viewBox="0 0 560 450"><line x1="110" y1="400" x2="110" y2="130" stroke="#7d8d83" stroke-width="4" stroke-linecap="round"/><line x1="110" y1="130" x2="380" y2="130" stroke="#7d8d83" stroke-width="4" stroke-linecap="round"/><line x1="380" y1="130" x2="380" y2="400" stroke="#7d8d83" stroke-width="4" stroke-linecap="round"/><line x1="110" y1="400" x2="380" y2="400" stroke="#2f6b4f" stroke-width="18" stroke-linecap="round"/><line x1="110" y1="400" x2="220" y2="154" stroke="#2f6b4f" stroke-width="18" stroke-linecap="round"/><line x1="220" y1="154" x2="490" y2="154" stroke="#2f6b4f" stroke-width="18" stroke-linecap="round"/><line x1="490" y1="154" x2="380" y2="400" stroke="#2f6b4f" stroke-width="18" stroke-linecap="round"/><line x1="10.0" y1="130.0" x2="70.0" y2="130.0" stroke="#b3261e" stroke-width="7"/><polygon points="96.0,130.0 70.0,143.0 70.0,117.0" fill="#b3261e"/><circle cx="110" cy="400" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="380" cy="400" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="220" cy="154" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="490" cy="154" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/></svg>
+<p class="lab load" style="left:20px;top:76px">push</p>
+</div><h3>Four pinned bars</h3><p>Folds while every bar keeps its length</p></div>
+<div class="card f1" style="align-items:center"><div class="fig" style="width:560px;height:450px"><svg aria-label="A triangle of three pinned bars keeps its shape under the same push" width="560" height="450" viewBox="0 0 560 450"><line x1="90" y1="400" x2="430" y2="400" stroke="#2f6b4f" stroke-width="18" stroke-linecap="round"/><line x1="90" y1="400" x2="260" y2="106" stroke="#2f6b4f" stroke-width="18" stroke-linecap="round"/><line x1="260" y1="106" x2="430" y2="400" stroke="#2f6b4f" stroke-width="18" stroke-linecap="round"/><line x1="140.0" y1="106.0" x2="210.0" y2="106.0" stroke="#b3261e" stroke-width="7"/><polygon points="236.0,106.0 210.0,119.0 210.0,93.0" fill="#b3261e"/><circle cx="90" cy="400" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="430" cy="400" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="260" cy="106" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/></svg>
+<p class="lab load" style="left:56px;top:86px">push</p>
+</div><h3>Three pinned bars</h3><p>Cannot move unless a bar changes length</p></div></div>
+
+</section>
+<section id="why" aria-label="Slide 5 of 26" style="counter-reset:page 4" class="">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Step 2: Sketch</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>Three lengths leave only one possible triangle</h2>
+<div class="row" style="height:480px"><div class="card f1"><h3>Geometry</h3><p>Three side lengths fix all three angles. Four side lengths fix none: a square and a leaning diamond share the same four sides.</p><p>To change a triangle you must <b>stretch or shorten a bar</b>. Steel bars barely do either.</p></div>
+<div class="card f1"><h3>Mechanism check: Gruebler’s equation</h3><p class="eq2">M = 3(n − 1) − 2j</p><p>n bars, j pin joints, M ways to move</p>
+<table style="width:720px;font-size:32px"><tr><th style="width:40%">Frame</th><th style="width:40%">M</th></tr><tr><td>Triangle</td><td>3(2) − 2(3) = <b>0</b></td></tr><tr><td>Square</td><td>3(3) − 2(4) = <b>1</b></td></tr></table></div></div>
+<div class="key"><p class="big">One leftover motion makes a four bar linkage. Zero makes a structure.</p></div>
+
+</section>
+<section id="count" aria-label="Slide 6 of 26" style="counter-reset:page 5" class="">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Step 2: Sketch</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>Check every frame the same way: M = 3(n − 1) − 2j</h2>
+<div class="row" style="height:590px"><div class="card" style="width:392px;padding:32px;align-items:center;background:#dfecdc"><h3>Triangle</h3><div class="fig" style="width:300px;height:250px"><svg aria-label="Triangle, one joint at each pin" width="300" height="250" viewBox="0 0 300 250"><line x1="50" y1="215" x2="250" y2="215" stroke="#2f6b4f" stroke-width="14" stroke-linecap="round"/><line x1="250" y1="215" x2="150" y2="30" stroke="#2f6b4f" stroke-width="14" stroke-linecap="round"/><line x1="150" y1="30" x2="50" y2="215" stroke="#2f6b4f" stroke-width="14" stroke-linecap="round"/><circle cx="50" cy="215" r="11" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="250" cy="215" r="11" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="150" cy="30" r="11" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/></svg>
+<p class="lab " style="left:10px;top:198px"><b>1</b></p>
+<p class="lab " style="left:272px;top:198px"><b>1</b></p>
+<p class="lab " style="left:172px;top:13px"><b>1</b></p>
+</div><p>n = 3, j = 3</p><p>3(2) − 2(3) = <b>0</b></p><p><b>Holds</b></p></div><div class="card" style="width:392px;padding:32px;align-items:center;"><h3>Square</h3><div class="fig" style="width:300px;height:250px"><svg aria-label="Square, one joint at each pin" width="300" height="250" viewBox="0 0 300 250"><line x1="56" y1="215" x2="244" y2="215" stroke="#2f6b4f" stroke-width="14" stroke-linecap="round"/><line x1="244" y1="215" x2="244" y2="30" stroke="#2f6b4f" stroke-width="14" stroke-linecap="round"/><line x1="244" y1="30" x2="56" y2="30" stroke="#2f6b4f" stroke-width="14" stroke-linecap="round"/><line x1="56" y1="30" x2="56" y2="215" stroke="#2f6b4f" stroke-width="14" stroke-linecap="round"/><circle cx="56" cy="215" r="11" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="244" cy="215" r="11" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="244" cy="30" r="11" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="56" cy="30" r="11" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/></svg>
+<p class="lab " style="left:16px;top:198px"><b>1</b></p>
+<p class="lab " style="left:266px;top:198px"><b>1</b></p>
+<p class="lab " style="left:266px;top:13px"><b>1</b></p>
+<p class="lab " style="left:16px;top:13px"><b>1</b></p>
+</div><p>n = 4, j = 4</p><p>3(3) − 2(4) = <b>1</b></p><p><b>Folds</b></p></div><div class="card" style="width:392px;padding:32px;align-items:center;background:#dfecdc"><h3>Braced square</h3><div class="fig" style="width:300px;height:250px"><svg aria-label="Square with one diagonal, two joints at each pin the diagonal meets" width="300" height="250" viewBox="0 0 300 250"><line x1="56" y1="215" x2="244" y2="215" stroke="#2f6b4f" stroke-width="14" stroke-linecap="round"/><line x1="244" y1="215" x2="244" y2="30" stroke="#2f6b4f" stroke-width="14" stroke-linecap="round"/><line x1="244" y1="30" x2="56" y2="30" stroke="#2f6b4f" stroke-width="14" stroke-linecap="round"/><line x1="56" y1="30" x2="56" y2="215" stroke="#2f6b4f" stroke-width="14" stroke-linecap="round"/><line x1="56" y1="215" x2="244" y2="30" stroke="#2f6b4f" stroke-width="14" stroke-linecap="round"/><circle cx="56" cy="215" r="11" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="244" cy="215" r="11" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="244" cy="30" r="11" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="56" cy="30" r="11" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/></svg>
+<p class="lab load" style="left:16px;top:198px"><b>2</b></p>
+<p class="lab " style="left:266px;top:198px"><b>1</b></p>
+<p class="lab load" style="left:266px;top:13px"><b>2</b></p>
+<p class="lab " style="left:16px;top:13px"><b>1</b></p>
+</div><p>n = 5, j = 6</p><p>3(4) − 2(6) = <b>0</b></p><p><b>Holds</b></p></div><div class="card" style="width:392px;padding:32px;align-items:center;"><h3>Double braced</h3><div class="fig" style="width:300px;height:250px"><svg aria-label="Square with two diagonals, two joints at every pin" width="300" height="250" viewBox="0 0 300 250"><line x1="56" y1="215" x2="244" y2="215" stroke="#2f6b4f" stroke-width="14" stroke-linecap="round"/><line x1="244" y1="215" x2="244" y2="30" stroke="#2f6b4f" stroke-width="14" stroke-linecap="round"/><line x1="244" y1="30" x2="56" y2="30" stroke="#2f6b4f" stroke-width="14" stroke-linecap="round"/><line x1="56" y1="30" x2="56" y2="215" stroke="#2f6b4f" stroke-width="14" stroke-linecap="round"/><line x1="56" y1="215" x2="244" y2="30" stroke="#2f6b4f" stroke-width="14" stroke-linecap="round"/><line x1="244" y1="215" x2="56" y2="30" stroke="#2f6b4f" stroke-width="14" stroke-linecap="round"/><circle cx="56" cy="215" r="11" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="244" cy="215" r="11" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="244" cy="30" r="11" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="56" cy="30" r="11" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/></svg>
+<p class="lab load" style="left:16px;top:198px"><b>2</b></p>
+<p class="lab load" style="left:266px;top:198px"><b>2</b></p>
+<p class="lab load" style="left:266px;top:13px"><b>2</b></p>
+<p class="lab load" style="left:16px;top:13px"><b>2</b></p>
+</div><p>n = 6, j = 8</p><p>3(5) − 2(8) = <b>−1</b></p><p><b>One bar extra</b></p></div></div>
+<p>Numbers at the pins count joints. A pin shared by <b>3 bars counts as 2 joints</b>, because each bar after the first adds one.</p>
+
+</section>
+<section id="equilibrium" aria-label="Slide 7 of 26" style="counter-reset:page 6" class="roomy">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Step 3: Model</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>Static means every push is answered</h2>
+<div class="row"><div class="card" style="width:940px"><div class="fig" style="width:860px;height:600px"><svg aria-label="Free body diagram of a triangle: load P down at the top, reactions A x and A y at the left corner, reaction B y at the right corner" width="860" height="600" viewBox="0 0 860 600"><line x1="180" y1="420" x2="680" y2="420" stroke="#2f6b4f" stroke-width="18" stroke-linecap="round"/><line x1="180" y1="420" x2="430" y2="190" stroke="#2f6b4f" stroke-width="18" stroke-linecap="round"/><line x1="430" y1="190" x2="680" y2="420" stroke="#2f6b4f" stroke-width="18" stroke-linecap="round"/><line x1="430.0" y1="40.0" x2="430.0" y2="146.0" stroke="#b3261e" stroke-width="7"/><polygon points="430.0,172.0 417.0,146.0 443.0,146.0" fill="#b3261e"/><line x1="180.0" y1="570.0" x2="180.0" y2="466.0" stroke="#1f5fa8" stroke-width="7"/><polygon points="180.0,440.0 193.0,466.0 167.0,466.0" fill="#1f5fa8"/><line x1="40.0" y1="420.0" x2="134.0" y2="420.0" stroke="#1f5fa8" stroke-width="7"/><polygon points="160.0,420.0 134.0,433.0 134.0,407.0" fill="#1f5fa8"/><line x1="680.0" y1="570.0" x2="680.0" y2="466.0" stroke="#1f5fa8" stroke-width="7"/><polygon points="680.0,440.0 693.0,466.0 667.0,466.0" fill="#1f5fa8"/><circle cx="180" cy="420" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="680" cy="420" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="430" cy="190" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/></svg>
+<p class="lab load" style="left:452px;top:60px">P</p>
+<p class="lab ten" style="left:204px;top:540px">A<sub>y</sub></p>
+<p class="lab ten" style="left:40px;top:372px">A<sub>x</sub></p>
+<p class="lab ten" style="left:704px;top:540px">B<sub>y</sub></p>
+<p class="lab " style="left:130px;top:356px">A</p>
+<p class="lab " style="left:712px;top:372px">B</p>
+<p class="lab " style="left:464px;top:168px">C</p>
+</div></div>
+<div class="card f1"><p class="eq">ΣF<sub>x</sub> = 0</p><p class="eq">ΣF<sub>y</sub> = 0</p><p class="eq">ΣM = 0</p>
+<p>Remove the supports, draw what they were doing, then add everything up.</p>
+<p>Three equations in a plane solve for <b>three unknown reactions</b>, and no more.</p></div></div>
+
+</section>
+<section id="supports" aria-label="Slide 8 of 26" style="counter-reset:page 7" class="">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Step 3: Model</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>A support only pushes back where it stops motion</h2>
+<div class="row" style="height:590px"><div class="card f1"><h3>Pin</h3><div class="fig" style="width:440px;height:280px"><svg aria-label="Pin support with a horizontal and a vertical reaction" width="440" height="280" viewBox="0 0 440 280"><line x1="220" y1="130" x2="400" y2="130" stroke="#2f6b4f" stroke-width="18" stroke-linecap="round"/><polygon points="220,130 186,184 254,184" fill="#dfecdc" stroke="#1f2a24" stroke-width="4"/><line x1="166.0" y1="184.0" x2="274.0" y2="184.0" stroke="#1f2a24" stroke-width="4" stroke-linecap="round"/><line x1="80.0" y1="130.0" x2="170.0" y2="130.0" stroke="#1f5fa8" stroke-width="7"/><polygon points="196.0,130.0 170.0,143.0 170.0,117.0" fill="#1f5fa8"/><line x1="220.0" y1="276.0" x2="220.0" y2="222.0" stroke="#1f5fa8" stroke-width="7"/><polygon points="220.0,196.0 233.0,222.0 207.0,222.0" fill="#1f5fa8"/><circle cx="220" cy="130" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/></svg>
+<p class="lab ten" style="left:70px;top:76px">R<sub>x</sub></p>
+<p class="lab ten" style="left:240px;top:236px">R<sub>y</sub></p>
+</div><p><b>2 unknowns</b></p><p>Stops sliding both ways. Free to rotate.</p></div><div class="card f1"><h3>Roller</h3><div class="fig" style="width:440px;height:280px"><svg aria-label="Roller support with one reaction perpendicular to the surface" width="440" height="280" viewBox="0 0 440 280"><line x1="220" y1="130" x2="400" y2="130" stroke="#2f6b4f" stroke-width="18" stroke-linecap="round"/><circle cx="220" cy="173" r="22" fill="#dfecdc" stroke="#1f2a24" stroke-width="4"/><line x1="166.0" y1="197.0" x2="274.0" y2="197.0" stroke="#1f2a24" stroke-width="4" stroke-linecap="round"/><line x1="220.0" y1="280.0" x2="220.0" y2="232.0" stroke="#1f5fa8" stroke-width="7"/><polygon points="220.0,206.0 233.0,232.0 207.0,232.0" fill="#1f5fa8"/><circle cx="220" cy="130" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/></svg>
+<p class="lab ten" style="left:240px;top:236px">R<sub>y</sub></p>
+</div><p><b>1 unknown</b></p><p>Pushes square to its surface. Free to slide and rotate.</p></div><div class="card f1"><h3>Fixed</h3><div class="fig" style="width:440px;height:280px"><svg aria-label="Fixed support with horizontal and vertical reactions and a moment" width="440" height="280" viewBox="0 0 440 280"><rect x="130" y="40" width="26" height="180" fill="#dfecdc" stroke="#1f2a24" stroke-width="3"/><line x1="160" y1="130" x2="400" y2="130" stroke="#2f6b4f" stroke-width="18" stroke-linecap="round"/><line x1="10.0" y1="130.0" x2="100.0" y2="130.0" stroke="#1f5fa8" stroke-width="7"/><polygon points="126.0,130.0 100.0,143.0 100.0,117.0" fill="#1f5fa8"/><line x1="196.0" y1="276.0" x2="196.0" y2="176.0" stroke="#1f5fa8" stroke-width="7"/><polygon points="196.0,150.0 209.0,176.0 183.0,176.0" fill="#1f5fa8"/><path d="M250 70 A 70 70 0 0 1 262 188" fill="none" stroke="#1f5fa8" stroke-width="7"/><polygon points="238,200 268,174 274,204" fill="#1f5fa8"/></svg>
+<p class="lab ten" style="left:10px;top:76px">R<sub>x</sub></p>
+<p class="lab ten" style="left:214px;top:236px">R<sub>y</sub></p>
+<p class="lab ten" style="left:292px;top:66px">M</p>
+</div><p><b>3 unknowns</b></p><p>Stops everything, so it also carries a moment.</p></div></div>
+<p>Assignment A2 has a pin at A and a roller at B: three unknowns for three equations.</p>
+
+</section>
+<section id="twoforce" aria-label="Slide 9 of 26" style="counter-reset:page 8" class="roomy">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Step 3: Model</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>A bar with a pin at each end only pulls or pushes</h2>
+<div class="row"><div class="card" style="width:980px;justify-content:center"><div class="fig" style="width:900px;height:440px"><svg aria-label="Top bar pulled outward at both ends, in tension. Bottom bar pushed inward at both ends, in compression." width="900" height="440" viewBox="0 0 900 440"><line x1="150.0" y1="90.0" x2="46.0" y2="90.0" stroke="#1f5fa8" stroke-width="7"/><polygon points="20.0,90.0 46.0,77.0 46.0,103.0" fill="#1f5fa8"/><line x1="750.0" y1="90.0" x2="854.0" y2="90.0" stroke="#1f5fa8" stroke-width="7"/><polygon points="880.0,90.0 854.0,103.0 854.0,77.0" fill="#1f5fa8"/><line x1="170" y1="90" x2="730" y2="90" stroke="#1f5fa8" stroke-width="26" stroke-linecap="round"/><circle cx="170" cy="90" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="730" cy="90" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><line x1="20.0" y1="330.0" x2="120.0" y2="330.0" stroke="#a35200" stroke-width="7"/><polygon points="146.0,330.0 120.0,343.0 120.0,317.0" fill="#a35200"/><line x1="880.0" y1="330.0" x2="780.0" y2="330.0" stroke="#a35200" stroke-width="7"/><polygon points="754.0,330.0 780.0,317.0 780.0,343.0" fill="#a35200"/><line x1="170" y1="330" x2="730" y2="330" stroke="#a35200" stroke-width="26" stroke-linecap="round"/><circle cx="170" cy="330" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="730" cy="330" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/></svg>
+<p class="lab mid ten" style="left:150px;top:124px;width:600px">Tension: the bar is pulled longer</p>
+<p class="lab mid com" style="left:130px;top:364px;width:640px">Compression: the bar is pushed shorter</p>
+<p class="lab ten" style="left:40px;top:34px">F</p>
+<p class="lab ten" style="left:844px;top:34px">F</p>
+<p class="lab com" style="left:40px;top:274px">F</p>
+<p class="lab com" style="left:844px;top:274px">F</p>
+</div></div>
+<div class="card f1"><p>No load between the pins means the two end forces must be <b>equal, opposite and in line</b> with the bar.</p>
+<p>So one number, F, describes everything inside it.</p>
+<h3>Sign habit</h3><p>Draw every unknown bar in <span class="ten">tension</span>, pulling away from the joint. A negative answer means <span class="com">compression</span>.</p></div></div>
+
+</section>
+<section id="angle" aria-label="Slide 10 of 26" style="counter-reset:page 9" class="">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Step 3: Model</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>A flat triangle pays for its low height</h2>
+<div class="row"><div class="card" style="width:700px"><div class="fig" style="width:620px;height:410px"><svg aria-label="Two bars meeting at a loaded top joint, each at angle theta from horizontal" width="620" height="410" viewBox="0 0 620 410"><line x1="70" y1="330" x2="310" y2="150" stroke="#2f6b4f" stroke-width="18" stroke-linecap="round"/><line x1="310" y1="150" x2="550" y2="330" stroke="#2f6b4f" stroke-width="18" stroke-linecap="round"/><polygon points="70,330 39.4,378.6 100.6,378.6" fill="#dfecdc" stroke="#1f2a24" stroke-width="4"/><line x1="21.4" y1="378.6" x2="118.6" y2="378.6" stroke="#1f2a24" stroke-width="4" stroke-linecap="round"/><polygon points="550,330 519.4,378.6 580.6,378.6" fill="#dfecdc" stroke="#1f2a24" stroke-width="4"/><line x1="501.4" y1="378.6" x2="598.6" y2="378.6" stroke="#1f2a24" stroke-width="4" stroke-linecap="round"/><line x1="310.0" y1="20.0" x2="310.0" y2="106.0" stroke="#b3261e" stroke-width="7"/><polygon points="310.0,132.0 297.0,106.0 323.0,106.0" fill="#b3261e"/><path d="M150 330 A 80 80 0 0 0 134 282" fill="none" stroke="#1f2a24" stroke-width="4"/><line x1="90.0" y1="330.0" x2="220.0" y2="330.0" stroke="#7d8d83" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 8"/><circle cx="70" cy="330" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="550" cy="330" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="310" cy="150" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/></svg>
+<p class="lab load" style="left:332px;top:40px">P</p>
+<p class="lab " style="left:164px;top:290px">θ</p>
+<p class="lab com" style="left:150px;top:190px">F</p>
+<p class="lab com" style="left:450px;top:190px">F</p>
+</div><p class="eq" style="font-size:52px">F = P/(2 sin θ)</p><p>Top joint balance: 2F sin θ = P</p></div>
+<div class="card f1"><h3>Force in each bar as the angle grows</h3><div style="position:relative;width:852px;height:520px"><div style="position:absolute;left:14px;top:43px;width:106px;height:397px;background:#a35200"></div><p class="lab mid" style="left:4px;top:-1px;width:126px"><b>2.88 P</b></p><p class="lab mid" style="left:4px;top:452px;width:126px">10°</p><div style="position:absolute;left:154px;top:239px;width:106px;height:201px;background:#a35200"></div><p class="lab mid" style="left:144px;top:195px;width:126px"><b>1.46 P</b></p><p class="lab mid" style="left:144px;top:452px;width:126px">20°</p><div style="position:absolute;left:294px;top:302px;width:106px;height:138px;background:#2f6b4f"></div><p class="lab mid" style="left:284px;top:258px;width:126px"><b>1.00 P</b></p><p class="lab mid" style="left:284px;top:452px;width:126px">30°</p><div style="position:absolute;left:434px;top:342px;width:106px;height:98px;background:#2f6b4f"></div><p class="lab mid" style="left:424px;top:298px;width:126px"><b>0.71 P</b></p><p class="lab mid" style="left:424px;top:452px;width:126px">45°</p><div style="position:absolute;left:574px;top:360px;width:106px;height:80px;background:#2f6b4f"></div><p class="lab mid" style="left:564px;top:316px;width:126px"><b>0.58 P</b></p><p class="lab mid" style="left:564px;top:452px;width:126px">60°</p><div style="position:absolute;left:714px;top:368px;width:106px;height:72px;background:#2f6b4f"></div><p class="lab mid" style="left:704px;top:324px;width:126px"><b>0.52 P</b></p><p class="lab mid" style="left:704px;top:452px;width:126px">75°</p><div style="position:absolute;left:0px;top:440px;width:852px;height:3px;background:#1f2a24"></div></div></div></div>
+
+</section>
+<section id="normal" aria-label="Slide 11 of 26" style="counter-reset:page 10" class="roomy">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Step 4: Size</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>Normal stress acts square to the cut</h2>
+<div class="row"><div class="card" style="width:840px"><div class="fig" style="width:760px;height:330px"><svg aria-label="A bar cut across its length. The force F on the left is balanced by stress spread evenly over the cut face." width="760" height="330" viewBox="0 0 760 330"><rect x="60" y="150" width="330" height="120" fill="#cfe3d3" stroke="#1f2a24" stroke-width="3"/><polygon points="390,150 440,110 440,230 390,270" fill="#9fc4aa" stroke="#1f2a24" stroke-width="3"/><polygon points="60,150 110,110 440,110 390,150" fill="#e6f1e6" stroke="#1f2a24" stroke-width="3"/><line x1="418.0" y1="142.0" x2="540.0" y2="142.0" stroke="#1f5fa8" stroke-width="5"/><polygon points="560.0,142.0 540.0,152.0 540.0,132.0" fill="#1f5fa8"/><line x1="418.0" y1="172.0" x2="540.0" y2="172.0" stroke="#1f5fa8" stroke-width="5"/><polygon points="560.0,172.0 540.0,182.0 540.0,162.0" fill="#1f5fa8"/><line x1="418.0" y1="202.0" x2="540.0" y2="202.0" stroke="#1f5fa8" stroke-width="5"/><polygon points="560.0,202.0 540.0,212.0 540.0,192.0" fill="#1f5fa8"/><line x1="418.0" y1="232.0" x2="540.0" y2="232.0" stroke="#1f5fa8" stroke-width="5"/><polygon points="560.0,232.0 540.0,242.0 540.0,222.0" fill="#1f5fa8"/><line x1="56.0" y1="210.0" x2="30.0" y2="210.0" stroke="#b3261e" stroke-width="8"/><polygon points="4.0,210.0 30.0,197.0 30.0,223.0" fill="#b3261e"/></svg>
+<p class="lab ten" style="left:580px;top:150px">σ, spread</p>
+<p class="lab ten" style="left:580px;top:186px">over the cut</p>
+<p class="lab load" style="left:4px;top:150px">F</p>
+<p class="lab " style="left:316px;top:64px">cut face, area A</p>
+<p class="lab " style="left:60px;top:290px">Cut the bar and look at the face you exposed.</p>
+</div><p>Same force, half the area, twice the stress. <b>Length is not in the equation.</b></p><p class="small">Holds away from the ends and holes, for a load through the center of the section.</p></div>
+<div class="card f1"><p class="eq">σ = F/A</p><p>1 N/mm² = 1 MPa, so work in newtons and millimeters.</p>
+<h3>Try it</h3><p>A 10 mm square bar carries 10 kN in tension.</p><p class="eq2 fragment show">σ = 10 000 N / 100 mm² = 100 MPa</p></div></div>
+
+</section>
+<section id="shear" aria-label="Slide 12 of 26" style="counter-reset:page 11" class="">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Step 4: Size</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>Shear stress slides one face past the other</h2>
+<div class="row"><div class="card f1"><h3>Single shear</h3><div class="fig" style="width:736px;height:340px"><svg aria-label="Single shear joint: two overlapping plates joined by a pin, seen from the side" width="736" height="340" viewBox="0 0 736 340"><rect x="60" y="110" width="430" height="62" fill="#cfe3d3" stroke="#1f2a24" stroke-width="3"/><rect x="290" y="178" width="400" height="62" fill="#e6d9b0" stroke="#1f2a24" stroke-width="3"/><rect x="355" y="84" width="54" height="182" fill="#8d9a92" stroke="#1f2a24" stroke-width="3"/><line x1="56.0" y1="141.0" x2="30.0" y2="141.0" stroke="#1f5fa8" stroke-width="7"/><polygon points="6.0,141.0 30.0,129.0 30.0,153.0" fill="#1f5fa8"/><line x1="694.0" y1="209.0" x2="710.0" y2="209.0" stroke="#b3261e" stroke-width="7"/><polygon points="734.0,209.0 710.0,221.0 710.0,197.0" fill="#b3261e"/><line x1="325.0" y1="175.0" x2="440.0" y2="175.0" stroke="#b3261e" stroke-width="6" stroke-linecap="round"/></svg>
+<p class="lab ten" style="left:10px;top:84px">V</p>
+<p class="lab load" style="left:698px;top:146px">V</p>
+<p class="lab mid load" style="left:232px;top:300px;width:300px">one cut plane</p>
+</div><p class="eq">τ = V/A</p><p>8 mm pin, V = 10 kN: <b>199 MPa</b></p></div>
+<div class="card f1"><h3>Double shear</h3><div class="fig" style="width:736px;height:340px"><svg aria-label="Double shear joint: a center plate between two outer plates joined by a pin, seen from the side" width="736" height="340" viewBox="0 0 736 340"><rect x="60" y="90" width="430" height="50" fill="#cfe3d3" stroke="#1f2a24" stroke-width="3"/><rect x="60" y="210" width="430" height="50" fill="#cfe3d3" stroke="#1f2a24" stroke-width="3"/><rect x="290" y="144" width="400" height="62" fill="#e6d9b0" stroke="#1f2a24" stroke-width="3"/><rect x="355" y="64" width="54" height="222" fill="#8d9a92" stroke="#1f2a24" stroke-width="3"/><line x1="56.0" y1="115.0" x2="28.0" y2="115.0" stroke="#1f5fa8" stroke-width="6"/><polygon points="6.0,115.0 28.0,104.0 28.0,126.0" fill="#1f5fa8"/><line x1="56.0" y1="235.0" x2="28.0" y2="235.0" stroke="#1f5fa8" stroke-width="6"/><polygon points="6.0,235.0 28.0,224.0 28.0,246.0" fill="#1f5fa8"/><line x1="694.0" y1="175.0" x2="710.0" y2="175.0" stroke="#b3261e" stroke-width="7"/><polygon points="734.0,175.0 710.0,187.0 710.0,163.0" fill="#b3261e"/><line x1="325.0" y1="142.0" x2="440.0" y2="142.0" stroke="#b3261e" stroke-width="6" stroke-linecap="round"/><line x1="325.0" y1="208.0" x2="440.0" y2="208.0" stroke="#b3261e" stroke-width="6" stroke-linecap="round"/></svg>
+<p class="lab ten" style="left:4px;top:60px">V/2</p>
+<p class="lab ten" style="left:4px;top:250px">V/2</p>
+<p class="lab load" style="left:698px;top:112px">V</p>
+<p class="lab mid load" style="left:232px;top:300px;width:300px">two cut planes</p>
+</div><p class="eq">τ = V/(2A)</p><p>Same pin, same V: <b>99.5 MPa</b></p></div></div>
+
+</section>
+<section id="five" aria-label="Slide 13 of 26" style="counter-reset:page 12" class="">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Step 4: Size</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>Three stresses in a pinned truss</h2>
+<div class="card" style="padding:26px 38px"><table style="width:1580px;font-size:44px"><tr><th style="width:20%">Stress</th><th style="width:20%">Equation</th><th style="width:44%">What the load does</th><th style="width:16%">Where to look</th></tr>
+<tr><td><b>Axial</b></td><td>σ = F/A</td><td>Pulls or pushes along the length</td><td>Bars</td></tr>
+<tr><td><b>Direct shear</b></td><td>τ = V/A</td><td>Slides one face past another</td><td>Pins</td></tr>
+<tr><td><b>Bearing</b></td><td>σ<sub>b</sub> = F/(t·d)</td><td>Presses a pin into its hole wall</td><td>Pin holes</td></tr></table></div>
+<div class="key"><p class="big">Each one is a force divided by an area. Too much stress? Lower the force or add area.</p></div>
+
+</section>
+<section id="curve" aria-label="Slide 14 of 26" style="counter-reset:page 13" class="">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Step 4: Size</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>Yield strength is where the bar stops springing back</h2>
+<div class="row"><div class="card" style="width:1020px;padding:32px 38px"><div class="fig" style="width:940px;height:600px"><svg aria-label="Stress strain curves. The ductile curve rises in a straight line to yield, flattens, climbs to ultimate strength, then drops to fracture at large strain. The brittle curve rises straight and breaks suddenly at small strain." width="940" height="600" viewBox="0 0 940 600"><line x1="90.0" y1="20.0" x2="90.0" y2="540.0" stroke="#1f2a24" stroke-width="4" stroke-linecap="round"/><line x1="90.0" y1="540.0" x2="920.0" y2="540.0" stroke="#1f2a24" stroke-width="4" stroke-linecap="round"/><path d="M90 540 L190 260 Q200 236 230 240 L300 240 C400 170 520 122 610 122 C700 122 770 160 810 205" fill="none" stroke="#2f6b4f" stroke-width="9"/><path d="M90 540 L245 80" fill="none" stroke="#a35200" stroke-width="7" stroke-dasharray="16 10"/><line x1="233.0" y1="68.0" x2="257.0" y2="92.0" stroke="#a35200" stroke-width="7" stroke-linecap="round"/><line x1="257.0" y1="68.0" x2="233.0" y2="92.0" stroke="#a35200" stroke-width="7" stroke-linecap="round"/><line x1="798.0" y1="193.0" x2="822.0" y2="217.0" stroke="#2f6b4f" stroke-width="8" stroke-linecap="round"/><line x1="822.0" y1="193.0" x2="798.0" y2="217.0" stroke="#2f6b4f" stroke-width="8" stroke-linecap="round"/><line x1="90.0" y1="240.0" x2="200.0" y2="240.0" stroke="#7d8d83" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 8"/><circle cx="205" cy="240" r="12" fill="#b3261e"/><circle cx="610" cy="122" r="12" fill="#2f6b4f"/></svg>
+<p class="lab load" style="left:34px;top:222px">S<sub>y</sub></p>
+<p class="lab load" style="left:222px;top:262px">Yield</p>
+<p class="lab mid " style="left:460px;top:66px;width:300px">Ultimate, S<sub>u</sub></p>
+<p class="lab " style="left:826px;top:218px">Fracture</p>
+<p class="lab com" style="left:268px;top:52px">Brittle: no warning</p>
+<p class="lab " style="left:400px;top:300px">Ductile: stretches before it breaks</p>
+<p class="lab mid " style="left:300px;top:552px;width:400px">Strain, ε = stretch/length</p>
+<p class="lab " style="left:104px;top:4px">Stress, σ</p>
+</div></div>
+<div class="card f1"><h3>Below S<sub>y</sub></h3><p>Elastic. Unload it and the part returns to size.</p><h3>Above S<sub>y</sub></h3><p>Plastic. The part stays stretched and no longer fits.</p>
+<h3>A500 Grade B square tube</h3><p>S<sub>y</sub> = 317 MPa (46 ksi)<br>S<sub>u</sub> = 400 MPa (58 ksi)</p><p class="small">ASTM A500, Table 2 minimums. Round tube is lower: 290 MPa.</p></div></div>
+
+</section>
+<section id="margin" aria-label="Slide 15 of 26" style="counter-reset:page 14" class="">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Step 4: Size</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>Stress is what you apply, strength is what you bought</h2>
+<div class="card" style="padding:26px 38px"><div class="fig" style="width:1584px;height:300px"><svg aria-label="A stress scale from zero to 400 megapascals. Allowable stress at 91, yield strength at 317, ultimate strength at 400." width="1584" height="300" viewBox="0 0 1584 300"><rect x="20" y="120" width="340" height="90" fill="#cfe3d3" stroke="#1f2a24" stroke-width="0"/><rect x="360" y="120" width="849" height="90" fill="#e9d9a8" stroke="#1f2a24" stroke-width="0"/><rect x="1209" y="120" width="311" height="90" fill="#e8c1b4" stroke="#1f2a24" stroke-width="0"/><line x1="20.0" y1="210.0" x2="1520.0" y2="210.0" stroke="#1f2a24" stroke-width="4" stroke-linecap="round"/><line x1="360.0" y1="96.0" x2="360.0" y2="232.0" stroke="#2f6b4f" stroke-width="7" stroke-linecap="round"/><line x1="1209.0" y1="96.0" x2="1209.0" y2="232.0" stroke="#b3261e" stroke-width="7" stroke-linecap="round"/><line x1="1520.0" y1="96.0" x2="1520.0" y2="232.0" stroke="#1f2a24" stroke-width="5" stroke-linecap="round"/></svg>
+<p class="lab " style="left:20px;top:236px">0</p>
+<p class="lab mid " style="left:210px;top:236px;width:300px">Allowable, 91 MPa</p>
+<p class="lab mid load" style="left:1059px;top:236px;width:300px">Yield, 317 MPa</p>
+<p class="lab " style="left:1470px;top:236px">400 MPa</p>
+<p class="lab mid " style="left:40px;top:148px;width:300px">Design here</p>
+<p class="lab mid " style="left:434px;top:148px;width:700px">Margin for what you do not know</p>
+<p class="lab mid " style="left:1224px;top:148px;width:280px">Permanent stretch</p>
+<p class="lab " style="left:1450px;top:52px">Ultimate</p>
+<p class="lab " style="left:20px;top:40px"><b>A500 Grade B square tube with n = 3.5</b></p>
+</div></div>
+<div class="row" style="height:330px"><div class="card f1"><p class="eq">σ ≤ S<sub>y</sub>/n</p><p>The safety factor n is a decision. State it, then say why.</p></div>
+<div class="card f1"><h3>What the margin pays for</h3><p>Loads you guessed, material that varies, holes and corners, assembly error, and what happens to people if it breaks.</p></div></div>
+
+</section>
+<section id="cross" aria-label="Slide 16 of 26" style="counter-reset:page 15" class="">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Step 4: Size</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>The area is where solids and strength cross</h2>
+<div class="row"><div class="card" style="width:1020px;padding:32px 38px"><div class="fig" style="width:940px;height:600px"><svg aria-label="Stress falls as area grows. The curve sigma equals F over A crosses the allowable stress line of 91 megapascals at an area of 110 square millimeters." width="940" height="600" viewBox="0 0 940 600"><rect x="398.1" y="402.3" width="511.9" height="117.7" fill="#dfecdc"/><line x1="100.0" y1="40.0" x2="100.0" y2="520.0" stroke="#1f2a24" stroke-width="4" stroke-linecap="round"/><line x1="100.0" y1="520.0" x2="920.0" y2="520.0" stroke="#1f2a24" stroke-width="4" stroke-linecap="round"/><line x1="100.0" y1="402.3" x2="910.0" y2="402.3" stroke="#b3261e" stroke-width="6" stroke-linecap="round" stroke-dasharray="16 10"/><polyline points="177.2,65.5 188.0,121.2 198.8,164.8 209.6,199.8 220.4,228.5 231.2,252.5 242.0,272.9 252.8,290.3 263.6,305.5 274.4,318.8 285.2,330.5 296.0,340.9 306.8,350.3 317.6,358.7 328.4,366.3 339.2,373.3 350.0,379.6 360.8,385.4 371.6,390.8 382.4,395.7 393.2,400.3 404.0,404.5 414.8,408.5 425.6,412.2 436.4,415.7 447.2,418.9 458.0,422.0 468.8,424.8 479.6,427.5 490.4,430.1 501.2,432.5 512.0,434.8 522.8,437.0 533.6,439.1 544.4,441.0 555.2,442.9 566.0,444.7 576.8,446.4 587.6,448.0 598.4,449.6 609.2,451.1 620.0,452.5 630.8,453.9 641.6,455.2 652.4,456.5 663.2,457.7 674.0,458.9 684.8,460.0 695.6,461.1 706.4,462.1 717.2,463.1 728.0,464.1 738.8,465.1 749.6,466.0 760.4,466.9 771.2,467.7 782.0,468.5 792.8,469.3 803.6,470.1 814.4,470.9 825.2,471.6 836.0,472.3 846.8,473.0 857.6,473.7 868.4,474.3 879.2,475.0 890.0,475.6 900.8,476.2 911.6,476.8" fill="none" stroke="#2f6b4f" stroke-width="9"/><line x1="398.1" y1="402.3" x2="398.1" y2="520.0" stroke="#1f2a24" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 8"/><circle cx="398.1" cy="402.3" r="14" fill="#d9c27e" stroke="#1f2a24" stroke-width="5"/></svg>
+<p class="lab " style="left:114px;top:8px">Stress, MPa</p>
+<p class="lab " style="left:262px;top:212px"><b>Solids:</b> σ = F/A</p>
+<p class="lab load" style="left:564.4000000000001px;top:358.25714285714287px"><b>Strength:</b> S<sub>y</sub>/n = 91</p>
+<p class="lab mid " style="left:358px;top:530px;width:80px"><b>110</b></p>
+<p class="lab mid " style="left:634px;top:530px;width:200px">Area, mm²</p>
+<p class="lab mid " style="left:504px;top:480px;width:300px">Safe, but heavier</p>
+</div></div>
+<div class="card f1"><h3>Solid mechanics</h3><p>The load and the area set the stress: σ = F/A</p><h3>Strength of materials</h3><p>The material and your safety factor set the limit: S<sub>y</sub>/n</p><h3>Where they meet</h3><p class="eq2">F/A = S<sub>y</sub>/n</p><p class="eq2">A = n·F/S<sub>y</sub></p><p class="small">Drawn for F = 10 kN, S<sub>y</sub> = 317 MPa, n = 3.5</p></div></div>
+
+</section>
+<section id="equations" aria-label="Slide 17 of 26" style="counter-reset:page 16" class="roomy">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Step 4: Size</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>Solve with symbols first, then put in numbers</h2>
+<div class="row"><div class="card f1"><h3>Bar in tension or compression</h3><p class="eq2">σ = F/A</p><p class="eq2">F/A ≤ S<sub>y</sub>/n</p><p class="eq">A<sub>min</sub> = n·F/S<sub>y</sub></p><p>Use the bar with the <b>largest</b> internal force. In A2 every bar shares that area.</p><p>For A2, this one equation covers tension and compression.</p></div>
+<div class="card f1"><h3>Pin in single shear</h3><p class="eq2">τ = V/A</p><p class="eq2">V/A ≤ S<sub>sy</sub>/n</p><p class="eq">A<sub>min</sub> = n·V/S<sub>sy</sub></p><p class="eq2">d = √(4A/π)</p><p>Only given S<sub>y</sub> for a ductile metal? Estimate S<sub>sy</sub> as 0.58 S<sub>y</sub>.</p></div></div>
+
+</section>
+<section id="setup" aria-label="Slide 18 of 26" style="counter-reset:page 17" class="">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Example, steps 1 and 2</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>Worked example: one triangle, start to finish</h2>
+<div class="row"><div class="card" style="width:980px"><div class="fig" style="width:900px;height:560px"><svg aria-label="Triangle with a pin at A, a roller at B and load P down at C. Span 800 millimeters, height 300 millimeters." width="900" height="560" viewBox="0 0 900 560"><line x1="130" y1="400" x2="730" y2="400" stroke="#2f6b4f" stroke-width="18" stroke-linecap="round"/><line x1="130" y1="400" x2="430" y2="175" stroke="#2f6b4f" stroke-width="18" stroke-linecap="round"/><line x1="430" y1="175" x2="730" y2="400" stroke="#2f6b4f" stroke-width="18" stroke-linecap="round"/><polygon points="130,400 99.4,448.6 160.6,448.6" fill="#dfecdc" stroke="#1f2a24" stroke-width="4"/><line x1="81.4" y1="448.6" x2="178.6" y2="448.6" stroke="#1f2a24" stroke-width="4" stroke-linecap="round"/><circle cx="730" cy="434.0" r="19.8" fill="#dfecdc" stroke="#1f2a24" stroke-width="4"/><line x1="681.4" y1="455.6" x2="778.6" y2="455.6" stroke="#1f2a24" stroke-width="4" stroke-linecap="round"/><line x1="430.0" y1="40.0" x2="430.0" y2="129.0" stroke="#b3261e" stroke-width="7"/><polygon points="430.0,155.0 417.0,129.0 443.0,129.0" fill="#b3261e"/><circle cx="130" cy="400" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="730" cy="400" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="430" cy="175" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><line x1="130.0" y1="500.0" x2="730.0" y2="500.0" stroke="#1f2a24" stroke-width="3" stroke-linecap="round"/><line x1="130.0" y1="486.0" x2="130.0" y2="514.0" stroke="#1f2a24" stroke-width="3" stroke-linecap="round"/><line x1="730.0" y1="486.0" x2="730.0" y2="514.0" stroke="#1f2a24" stroke-width="3" stroke-linecap="round"/><line x1="820.0" y1="175.0" x2="820.0" y2="400.0" stroke="#1f2a24" stroke-width="3" stroke-linecap="round"/><line x1="806.0" y1="175.0" x2="834.0" y2="175.0" stroke="#1f2a24" stroke-width="3" stroke-linecap="round"/><line x1="806.0" y1="400.0" x2="834.0" y2="400.0" stroke="#1f2a24" stroke-width="3" stroke-linecap="round"/></svg>
+<p class="lab load" style="left:454px;top:50px">P = 10 kN</p>
+<p class="lab " style="left:80px;top:342px">A</p>
+<p class="lab " style="left:752px;top:342px">B</p>
+<p class="lab " style="left:464px;top:150px">C</p>
+<p class="lab mid " style="left:330px;top:508px;width:200px">800 mm</p>
+<p class="lab " style="left:836px;top:270px">300</p>
+</div></div><div class="card f1"><h3>Known</h3><p>P = 10 kN, bars pinned at each end<br>Bars: S<sub>y</sub> = 317 MPa, n = 3.5<br>Pins: S<sub>sy</sub> = 170 ksi = 1172 MPa, n = 4<br>Side length: √(400² + 300²) = 500 mm</p><p>sin θ = 0.6, cos θ = 0.8</p><h3>Find</h3><p>Force in each bar, bar area, pin diameter, total weight</p></div></div>
+
+</section>
+<section id="joints" aria-label="Slide 19 of 26" style="counter-reset:page 18" class="">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Example, step 3</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>Joint A gives every bar force</h2>
+<div class="row"><div class="card" style="width:540px"><h3>Draw it</h3><div class="fig" style="width:460px;height:500px"><svg aria-label="Free body diagram of joint A: reaction A y up, bar force F A C up and right, bar force F A B to the right" width="460" height="500" viewBox="0 0 460 500"><line x1="110.0" y1="470.0" x2="110.0" y2="378.0" stroke="#1f5fa8" stroke-width="7"/><polygon points="110.0,352.0 123.0,378.0 97.0,378.0" fill="#1f5fa8"/><line x1="110.0" y1="330.0" x2="279.2" y2="202.6" stroke="#1f2a24" stroke-width="7"/><polygon points="300.0,187.0 287.0,213.0 271.4,192.2" fill="#1f2a24"/><line x1="110.0" y1="330.0" x2="304.0" y2="330.0" stroke="#1f2a24" stroke-width="7"/><polygon points="330.0,330.0 304.0,343.0 304.0,317.0" fill="#1f2a24"/><circle cx="110" cy="330" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><path d="M190 330 A 80 80 0 0 0 174 282" fill="none" stroke="#1f2a24" stroke-width="4"/></svg>
+<p class="lab ten" style="left:134px;top:440px">A<sub>y</sub> = P/2</p>
+<p class="lab " style="left:230px;top:150px">F<sub>AC</sub></p>
+<p class="lab " style="left:344px;top:312px">F<sub>AB</sub></p>
+<p class="lab " style="left:206px;top:280px">θ</p>
+<p class="lab " style="left:60px;top:276px">A</p>
+</div></div>
+<div class="card f1"><h3>Solve it with symbols</h3><p class="eq2">P/2 + F<sub>AC</sub> sin θ = 0</p><p class="eq2">F<sub>AC</sub> = −P/(2 sin θ)</p><p class="eq2">F<sub>AB</sub> + F<sub>AC</sub> cos θ = 0</p><p class="eq2">F<sub>AB</sub> = P cos θ/(2 sin θ)</p><p>Bar BC matches AC by symmetry.</p></div>
+<div class="card" style="width:440px"><h3>Then numbers</h3><p>AC and BC</p><p class="eq com" style="font-size:52px">−8.33 kN</p><p class="com">compression</p><p>AB</p><p class="eq ten" style="font-size:52px">+6.67 kN</p><p class="ten">tension</p></div></div>
+
+</section>
+<section id="sizebar" aria-label="Slide 20 of 26" style="counter-reset:page 19" class="">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Example, step 4</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>Size the bars from the largest force</h2>
+<div class="row" style="height:530px"><div class="card f1"><h3>Area</h3><p class="eq2">A<sub>min</sub> = n·F/S<sub>y</sub></p><p class="eq2">= 3.5 × 8333/317</p><p class="eq">92 mm²</p><p>Decision: 10 mm square, 100 mm²</p><p>Actual n = 317 × 100/8333 = <b>3.8</b></p></div>
+<div class="card f1"><h3>Weight</h3><p class="eq2">W = ρ·g·A·ΣL</p><p class="eq2">ΣL = 800 + 500 + 500 mm</p><p class="eq">1.41 kg</p><p>13.9 N, or 3.1 lb of steel</p><p>ρ = 7850 kg/m³. Holding 10 kN takes about 1/720 of that force in steel.</p></div></div>
+<div class="key"><p class="big">Round up to a size you can buy, then recalculate the safety factor you ended up with.</p></div>
+
+</section>
+<section id="sizepin" aria-label="Slide 21 of 26" style="counter-reset:page 20" class="roomy">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Example, step 4</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>Size the pin from the largest force on it</h2>
+<div class="row"><div class="card" style="width:620px"><h3>Joint C, single shear</h3><div class="fig" style="width:520px;height:270px"><svg aria-label="Side view of a pin through two plates with one cut plane" width="520" height="270" viewBox="0 0 520 270"><rect x="40" y="70" width="330" height="64" fill="#e6d9b0" stroke="#1f2a24" stroke-width="3"/><rect x="40" y="140" width="330" height="64" fill="#cfe3d3" stroke="#1f2a24" stroke-width="3"/><rect x="176" y="40" width="58" height="196" fill="#8d9a92" stroke="#1f2a24" stroke-width="3"/><line x1="374.0" y1="102.0" x2="444.0" y2="102.0" stroke="#b3261e" stroke-width="8"/><polygon points="470.0,102.0 444.0,115.0 444.0,89.0" fill="#b3261e"/><line x1="36.0" y1="172.0" x2="24.0" y2="172.0" stroke="#1f5fa8" stroke-width="8"/><polygon points="2.0,172.0 24.0,161.0 24.0,183.0" fill="#1f5fa8"/><line x1="150.0" y1="137.0" x2="260.0" y2="137.0" stroke="#b3261e" stroke-width="6" stroke-linecap="round"/></svg>
+<p class="lab load" style="left:396px;top:48px">V</p>
+<p class="lab ten" style="left:4px;top:206px">V</p>
+<p class="lab load" style="left:276px;top:120px"></p>
+</div><p>The hanger puts the full load on one face of the pin, so <b>V = P = 10 kN</b>. That is more than any bar carries.</p></div>
+<div class="card f1"><h3>Diameter</h3><p class="eq2">A<sub>min</sub> = n·V/S<sub>sy</sub> = 4 × 10 000/1172 = 34.1 mm²</p><p class="eq2">d = √(4A/π) = 6.6 mm</p><p class="eq">Use 8 mm</p><p>Actual n = 1172 × 50.3/10 000 = <b>5.9</b></p><p>All three pins are identical, so the worst joint sizes them all.</p></div></div>
+
+</section>
+<section id="hole" aria-label="Slide 22 of 26" style="counter-reset:page 21" class="">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Example, step 4</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>The pin hole takes back the area you just paid for</h2>
+<div class="row" style="height:560px"><div class="card f1"><h3>Hole drilled through the bar</h3><div class="fig" style="width:620px;height:280px"><svg aria-label="A 10 millimeter bar with an 8 millimeter hole, leaving 1 millimeter on each side" width="620" height="280" viewBox="0 0 620 280"><rect x="20" y="110" width="560" height="100" fill="#cfe3d3" stroke="#1f2a24" stroke-width="3"/><circle cx="480" cy="160" r="40" fill="#fdfefb" stroke="#1f2a24" stroke-width="4"/><line x1="480.0" y1="70.0" x2="480.0" y2="250.0" stroke="#b3261e" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 8"/></svg>
+<p class="lab " style="left:60px;top:144px">10 mm wide</p>
+<p class="lab mid load" style="left:330px;top:30px;width:300px">1 mm left each side</p>
+</div><p>Area left: (10 − 8) × 10 = 20 mm²</p><p>Bar AB: 6667/20 = <span class="load">333 MPa, past yield</span></p></div>
+<div class="card f1"><h3>Boss around the hole</h3><div class="fig" style="width:620px;height:290px"><svg aria-label="The same bar widened to an 18 millimeter round boss around the hole, leaving 5 millimeters each side" width="620" height="290" viewBox="0 0 620 290"><path d="M20 110 H410 A 90 90 0 1 1 410 210 H20 Z" fill="#cfe3d3" stroke="#1f2a24" stroke-width="3"/><circle cx="485" cy="160" r="40" fill="#fdfefb" stroke="#1f2a24" stroke-width="4"/><line x1="485.0" y1="46.0" x2="485.0" y2="274.0" stroke="#2f6b4f" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 8"/></svg>
+<p class="lab " style="left:60px;top:144px">10 mm wide</p>
+<p class="lab mid " style="left:335px;top:6px;width:300px">5 mm left each side</p>
+</div><p>Area left: (18 − 8) × 10 = 100 mm²</p><p>Bar AB: 6667/100 = <b>67 MPa, n = 4.8</b></p></div></div>
+<div class="key"><p class="big">Keep (w − d)·t at or above A<sub>min</sub>. That is the job of the round boss in A2.</p></div>
+
+</section>
+<section id="modes" aria-label="Slide 23 of 26" style="counter-reset:page 22" class="">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Step 4: Size</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>Ask where it would fail first</h2>
+<div class="card" style="padding:26px 38px"><table style="width:1580px;font-size:36px"><tr><th style="width:27%">Where</th><th style="width:16%">Mode</th><th style="width:27%">What you would see</th><th style="width:30%">What to compare</th></tr>
+<tr><td>Tension bar</td><td><b>Yielding</b></td><td>Permanent stretch</td><td>F/A with S<sub>y</sub></td></tr>
+<tr><td>Tension bar at the hole</td><td><b>Fracture</b></td><td>Tear across the hole</td><td>F/((w − d)·t) with S<sub>u</sub></td></tr>
+<tr><td>Compression bar</td><td><b>Buckling</b></td><td>Sudden bow to one side</td><td><i>Out of scope of this class for now</i></td></tr>
+<tr><td>Pin</td><td><b>Shear</b></td><td>Pin sliced at the joint</td><td>V/A with S<sub>sy</sub></td></tr>
+<tr><td>Hole wall</td><td><b>Bearing</b></td><td>Round hole turns oval</td><td>F/(t·d) with S<sub>y</sub></td></tr></table></div>
+<div class="key"><p class="big">The lowest safety factor in the whole assembly is the only one that counts.</p></div>
+
+</section>
+<section id="team" aria-label="Slide 24 of 26" style="counter-reset:page 23" class="">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Your turn, steps 2 and 3</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>Team sketch: connect A, B, C and D with triangles</h2>
+<div class="row"><div class="card" style="width:940px;justify-content:center"><div class="fig" style="width:860px;height:560px"><svg aria-label="Assignment A2 geometry: roller B at upper left, pin A at upper right, joints C and D 0.3 meters below. Load P up at C and down at D." width="860" height="560" viewBox="0 0 860 560"><line x1="90.0" y1="130.0" x2="762.0" y2="130.0" stroke="#7d8d83" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 8"/><line x1="90.0" y1="298.0" x2="762.0" y2="298.0" stroke="#7d8d83" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 8"/><line x1="20.0" y1="108.0" x2="170.0" y2="108.0" stroke="#1f2a24" stroke-width="4" stroke-linecap="round"/><line x1="20.0" y1="152.0" x2="170.0" y2="152.0" stroke="#1f2a24" stroke-width="4" stroke-linecap="round"/><polygon points="762.0,130 810.0,96 810.0,164" fill="#dfecdc" stroke="#1f2a24" stroke-width="4"/><line x1="314.0" y1="428.0" x2="314.0" y2="342.0" stroke="#b3261e" stroke-width="7"/><polygon points="314.0,316.0 327.0,342.0 301.0,342.0" fill="#b3261e"/><line x1="538.0" y1="316.0" x2="538.0" y2="402.0" stroke="#b3261e" stroke-width="7"/><polygon points="538.0,428.0 525.0,402.0 551.0,402.0" fill="#b3261e"/><circle cx="90" cy="130" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="762.0" cy="130" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="314.0" cy="298" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><circle cx="538.0" cy="298" r="13" fill="#fdfefb" stroke="#1f2a24" stroke-width="6"/><line x1="90.0" y1="480.0" x2="762.0" y2="480.0" stroke="#1f2a24" stroke-width="3" stroke-linecap="round"/><line x1="90.0" y1="468.0" x2="90.0" y2="492.0" stroke="#1f2a24" stroke-width="3" stroke-linecap="round"/><line x1="314.0" y1="468.0" x2="314.0" y2="492.0" stroke="#1f2a24" stroke-width="3" stroke-linecap="round"/><line x1="538.0" y1="468.0" x2="538.0" y2="492.0" stroke="#1f2a24" stroke-width="3" stroke-linecap="round"/><line x1="762.0" y1="468.0" x2="762.0" y2="492.0" stroke="#1f2a24" stroke-width="3" stroke-linecap="round"/><line x1="832.0" y1="130.0" x2="832.0" y2="298.0" stroke="#1f2a24" stroke-width="3" stroke-linecap="round"/><line x1="820.0" y1="130.0" x2="844.0" y2="130.0" stroke="#1f2a24" stroke-width="3" stroke-linecap="round"/><line x1="820.0" y1="298.0" x2="844.0" y2="298.0" stroke="#1f2a24" stroke-width="3" stroke-linecap="round"/></svg>
+<p class="lab " style="left:76px;top:60px">B, roller</p>
+<p class="lab " style="left:722.0px;top:60px">A, pin</p>
+<p class="lab " style="left:298.0px;top:238px">C</p>
+<p class="lab " style="left:522.0px;top:238px">D</p>
+<p class="lab load" style="left:334.0px;top:392px">P</p>
+<p class="lab load" style="left:558.0px;top:392px">P</p>
+<p class="lab mid " style="left:162px;top:492px;width:80px">a</p>
+<p class="lab mid " style="left:386px;top:492px;width:80px">a</p>
+<p class="lab mid " style="left:610px;top:492px;width:80px">a</p>
+<p class="lab " style="left:800px;top:206px">b</p>
+</div><p class="small">a = 0.4 m, b = 0.3 m, P between 20 and 30 kN</p></div>
+<div class="card f1"><h3>Teams of 3 to 4, eight minutes</h3><ol style="padding-left:44px"><li>Sketch bars that form only triangles.</li><li>Check that M = 3(n − 1) − 2j = 0.</li><li>Find the reactions at A and B in terms of P.</li><li>Mark each bar T or C by eye. Circle the longest C.</li><li>Write one sentence defending your layout.</li></ol><p>Be ready to show it and answer “why not one bar fewer?”</p></div></div>
+
+</section>
+<section id="a2" aria-label="Slide 25 of 26" style="counter-reset:page 24" class="">
+<div class="grid gl"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="step">Your turn</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<h2>Assignment A2: Truss Stress</h2>
+<div class="row"><div class="card f1" style="padding:28px 38px"><table style="width:860px;font-size:32px"><tr><th style="width:80%">What you turn in</th><th style="width:20%;text-align:right">Points</th></tr>
+<tr><td>Documentation quality</td><td style="text-align:right">10</td></tr><tr><td>Truss geometry and internal forces</td><td style="text-align:right">20</td></tr><tr><td>Bar area and truss weight, n = 3.5</td><td style="text-align:right">25</td></tr><tr><td>Pin area and pin weight, n = 4</td><td style="text-align:right">20</td></tr><tr><td>CAD model and mass properties</td><td style="text-align:right">20</td></tr><tr><td>Lessons learned</td><td style="text-align:right">5</td></tr><tr style="background:#dfecdc"><td><b>2157 only:</b> failure modes, sources cited</td><td style="text-align:right">20</td></tr></table></div>
+<div class="card" style="width:680px"><h3>Before you submit</h3><ul style="padding-left:40px"><li>PDF through Canvas</li><li>Link to your CAD files for your TA (missing: 15% off)</li><li>Headers on every section (missing: 15% off)</li><li>Symbols first, numbers second</li><li>Images embedded, not uploaded</li></ul><h3>Read</h3><p><i>Machinery’s Handbook</i>, pages 212 and 216 to 218</p></div></div>
+
+</section>
+<section id="close" aria-label="Slide 26 of 26" style="counter-reset:page 25" class="dark">
+<div class="grid gd"></div>
+<div class="bar"><p class="course">MEGR 2157 Sophomore Design</p><p class="wk">Week 2: Design for Fundamental Stresses</p></div>
+<div style="height:60px"></div>
+<h2 style="font-size:92px;line-height:1.12;width:1500px">Engineering is the art of making decisions you can defend.</h2>
+<div style="height:20px"></div>
+<div style="display:flex;flex-direction:column;gap:24px;width:1500px"><p style="font-size:40px;color:#d9c27e;font-weight:500">Before you leave, answer on paper</p>
+<ol style="font-size:40px;line-height:1.4;color:#eef4e4;padding-left:56px"><li>Why does a triangle hold its shape when a square folds?</li><li>What is the difference between stress and strength?</li><li>Why does a bar need a boss around its pin hole?</li></ol></div>
+
+</section>
+</div></div>
+<div id="nav"><button id="prev" aria-label="Previous slide">Back</button><span id="n" aria-live="polite"></span><button id="next" aria-label="Next slide">Next</button><button id="full">Full screen</button></div>
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('#stage section')),i=0,$=function(x){return document.getElementById(x)};
+function frags(){return [].slice.call(S[i].querySelectorAll('.fragment'))}
+function show(k,all){i=Math.max(0,Math.min(S.length-1,k));S.forEach(function(s,x){s.classList.toggle('off',x!==i)});
+frags().forEach(function(f){f.classList.toggle('visible',!!all)});draw();try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+function draw(){$('n').textContent=(i+1)+' / '+S.length;$('prev').disabled=i===0;$('next').disabled=i===S.length-1&&!frags().some(function(f){return !f.classList.contains('visible')})}
+function next(){var f=frags().filter(function(f){return !f.classList.contains('visible')})[0];if(f){f.classList.add('visible');draw()}else if(i<S.length-1)show(i+1)}
+function prev(){var f=frags().filter(function(f){return f.classList.contains('visible')}).pop();if(f){f.classList.remove('visible');draw()}else if(i)show(i-1,true)}
+function fit(){var v=$('view'),k=Math.min(v.clientWidth/1920,v.clientHeight/1080);$('stage').style.transform='translate('+(v.clientWidth-1920*k)/2+'px,'+(v.clientHeight-1080*k)/2+'px) scale('+k+')'}
+$('next').onclick=next;$('prev').onclick=prev;$('view').onclick=next;
+var d=document.documentElement;if(!d.requestFullscreen)$('full').style.display='none';
+$('full').onclick=function(){document.fullscreenElement?document.exitFullscreen():d.requestFullscreen()};
+document.addEventListener('fullscreenchange',function(){$('full').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
+document.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k==='PageDown'||(k===' '&&e.target.tagName!=='BUTTON')){next();e.preventDefault()}else if(k==='ArrowLeft'||k==='PageUp'){prev();e.preventDefault()}else if(k==='Home')show(0);else if(k==='End')show(S.length-1,true);else if(k==='f')$('full').click()});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50){dx<0?next():prev();e.preventDefault()}},{passive:false});
+addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>
