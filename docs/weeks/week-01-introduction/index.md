@@ -39,7 +39,7 @@ Lecture is for ~ one hour and fifteen minutes/week.
 
 > **"Engineering is the art of making decisions you can defend."**
 
-Every assignment in this course — from the truss in A2 to the lead screw system in A12 — asks you to do three things:
+Every assignment in this course — from the truss in A2 to the lead screw system in A10 — asks you to do three things:
 
 - **Analyze:** Identify the governing model, state its assumptions, and apply it to the right problem.
 - **Decide:** Make a choice between alternatives, document your criteria, and justify your selection.
@@ -67,43 +67,69 @@ Read these sections before completing Part 1, Task B. You will need this vocabul
 
 The Analyze pillar asks one question: can you identify the right model for a problem, apply it correctly, and state what assumptions make it valid? Part 1 has two tasks — both graded on the specificity and rigor of your reasoning, not on whether you reached a particular answer.
 
-##### Task A: Portfolio Analysis (25%)
+##### Task A: Portfolio Analysis (15%)
 
-Before you build your portfolio, you need to understand what it is for. A portfolio is a functional artifact — it has users, requirements, and failure modes, exactly like the mechanical components you will design this semester. Find two engineering portfolios online. At least one must be hosted on GitHub. Analyze each against the following functional requirements and document your findings on your A1 portfolio page:
+Before you build your portfolio, you need to understand what it is for. A portfolio is a functional artifact. It has users, requirements, and failure modes, exactly like the mechanical components you will design this semester. Find **one** engineering portfolio online that is hosted on GitHub. Link to it, analyze it against the following functional requirements, and document your findings on your A1 portfolio page:
 
-a. **Navigability** — can a reader locate any specific assignment or piece of work in under 60 seconds?
+a. **(3%) Navigability:** can a reader locate any specific assignment or piece of work in under 60 seconds?
 
-b. **Reproducibility** — does the documentation contain enough information that a colleague could reproduce the work without asking a question?
+b. **(4%) Reproducibility:** does the documentation contain enough information that a colleague could reproduce the work without asking a question?
 
-c. **Evidence of reasoning** — does the portfolio show how decisions were made, or only what the final answer was?
+c. **(5%) Evidence of reasoning:** does the portfolio show how decisions were made, or only what the final answer was?
 
-d. **Professional tone** — does the language meet the standard of a document you would hand to an employer?
+d. **(3%) Professional tone:** does the language meet the standard of a document you would hand to an employer?
 
-For each portfolio, write a concise assessment using engineering language. The following words are prohibited without qualification: *good, bad, nice, clear, professional*. If you write "this portfolio is clear," you must specify: clear to whom, for what purpose, and measured how.
+For each requirement, point to a specific page or passage as evidence. Write your assessment using engineering language. The following words are prohibited without qualification: *good, bad, nice, clear, professional*. If you write "this portfolio is clear," you must specify: clear to whom, for what purpose, and measured how.
 
 Portfolio reference examples are provided on the course references page.
 
-##### Task B: Product Analysis (25%)
+##### Task B: Product Analysis (35%)
 
-Select a physical product you own or can access that meets both of the following constraints: it is primarily mechanical (it transmits force, motion, or energy through physical geometry) and it has three or fewer individual components. The constraint is intentional. A simple product analyzed rigorously will teach you more than a complex product analyzed superficially. If you cannot identify the governing mechanical behavior of your chosen product, choose a simpler one. That judgment — knowing when a problem is tractable — is itself an engineering skill.
+Select a physical product you own or can access that meets all of the following constraints:
 
-Search for the patent using Google Patents (patents.google.com) or USPTO (patents.google.com). For your chosen product, document the following on your A1 portfolio page:
+- It is primarily mechanical (it transmits force, motion, or energy through physical geometry).
+- It has **two to four components**.
+- It has **at least one attachment** where two components connect.
 
-a. **(15%)** What is the primary function of this product? State it as an engineering function — what mechanical task does it perform? State it precisely, not as a consumer description.
+The constraints are intentional. A simple product analyzed rigorously will teach you more than a complex product analyzed superficially. If you cannot identify the governing mechanical behavior of your chosen product, choose a simpler one. That judgment is itself an engineering skill.
 
-b. Identify the governing model — what equation or physical principle governs its primary behavior?
+Suggested products (you may choose your own if it meets the constraints):
+
+| Product | Typical components |
+|---|---|
+| C-clamp | Frame, screw, swivel pad, sliding handle |
+| Turnbuckle | Body, two threaded ends |
+| Worm-drive hose clamp | Band, housing, screw |
+| Door hinge with a removable pin | Two leaves, pin |
+| Scissors | Two blades, pivot screw |
+| Spring clothespin | Two legs, spring |
+| Binder clip | Spring steel body, two wire handles |
+
+Count the components on your own product. Designs vary.
+
+Document the following on your A1 portfolio page:
+
+a. **(5%)** State the primary function of this product as an engineering function. What mechanical task does it perform? Be precise and avoid a consumer description.
+
+b. **(5%)** Identify the governing model. What equation or physical principle governs its primary behavior?
 
 - i. State the model and identify its variables.
 - ii. State one assumption that makes the model valid for this product.
 
-c. **(15%)** Take photographs of each component. Under each photograph, describe precisely how the geometry of that component affects its mechanical function.
+c. **(15%)** With the product in front of you, sketch it by hand on paper from three different angles. Do not trace or use CAD. Line quality is not graded.
 
-d. Using patent research, identify the patent number and author(s). Then:
+- **Sketch 1:** the whole product, assembled, at an angle that shows its overall shape.
+- **Sketch 2:** the product rotated about 90 degrees, showing something Sketch 1 hides.
+- **Sketch 3:** the angle that best shows how the components attach to one another. You may cut away or pull apart the product in your sketch. In one sentence, defend why you chose this angle.
 
-- i. List at least two alternative solutions or devices that solve the same primary function.
-- ii. Identify one design decision the original engineer made — something you can see in the patent or geometry — and explain why you think they made that choice.
+Label each component. At each attachment, note what motion it allows and what motion it prevents. Under each sketch, describe how the geometry you see affects the product's function. Scan or photograph your sketches and embed them on your page, along with one photograph of the product for reference.
 
-**Grading standard for Task B:** your analysis must be specific enough that a mechanical engineer reading it could identify the product without seeing the photograph.
+d. **(10%)** Search [Google Patents](https://patents.google.com) or the [USPTO](https://www.uspto.gov/patents/search) for a patent on this product or a close version of it. Identify the patent number and inventor(s). Then:
+
+- i. List at least two alternative devices that solve the same primary function.
+- ii. Identify one design decision you can see in the patent or the geometry, and explain why you think the inventor made that choice.
+
+**Grading standard for Task B:** your analysis must be specific enough that a mechanical engineer could identify the product from your writing alone, without seeing the photograph or sketches.
 
 #### Part 2: Decide (35%)
 
@@ -134,7 +160,7 @@ Students will be graded on the specificity and rigor of their engineering reason
 
 | Part | Weight | What is graded |
 |---|---|---|
-| Part 1: Analyze | 50% | Task A: portfolio analysis (25%) and Task B: product analysis (25%) |
+| Part 1: Analyze | 50% | Task A: portfolio analysis (15%) and Task B: product analysis with three hand sketches (35%) |
 | Part 2: Decide | 35% | Three documented decisions implemented in a live deployed MkDocs site |
 | Part 3: Communicate | 15% | About Me section with professional introduction and "defend a decision" response |
 
