@@ -4,26 +4,60 @@
 
 ## Agenda
 
-Lab is for three hours/week.
+This week you meet the staff, learn how the course runs, and start your engineering portfolio.
 
-Lecture is for ~ one hour and fifteen minutes/week.
+Lab is three hours/week. Lecture is about one hour and fifteen minutes/week.
 
-### Introduction
+### This Week
 
-- Staff
-- [First Day Activity: Syllabus Questions](https://instructure.charlotte.edu/courses/272052/assignments/2902680)
-- Course Structure and Canvas Layout
-    - Modules: Weekly topics
-        - Agenda
-        - Lectures
-        - Assignments
-        - Exam Preps
+| Do this | Where | Due |
+|---|---|---|
+| First Day Activity: Syllabus Questions (10 pts) | Below, PDF to Canvas | One week from Day 1 |
+| A1: Build Your Professional Portfolio | Below | One week from Day 1 |
+| EPA1: Work, Energy, and Power | Canvas | Before the midterm, but do it this week |
+
+### Staff
+
+**Professor:** Dr. Terence J. Fagan
+
+**Teaching Assistants:** [Ronnie Sahni](../../staff/ronnie-sahni/index.md) | [Brennan Hugo](../../staff/brennan-hugo/index.md) | [Stephen Bodnar](../../staff/stephen-bodnar/index.md) | [Luca Multari](../../staff/luca-multari/index.md) | [Kenny Acosta](../../staff/kenny-acosta/index.md)
+
+### How Each Week Works
+
+Every week has four parts: an agenda, a lecture, an assignment (A), and an Exam Prep Assessment (EPA).
+
+### First Day Activity: Syllabus Questions
+
+Answer these questions using the [syllabus](https://docs.google.com/document/d/1eWr27Z1_2kV5TB31Inuypov1ON9wKBZWa035C_-5lVY/edit) (sign in with your Charlotte account). Upload one PDF to Canvas. You have one attempt.
+
+<details markdown>
+<summary>Show the 10 questions</summary>
+
+1. **Course objective:** What is the main goal of this course?
+2. **Textbook:** Which edition of the *Machinery's Handbook* is required?
+3. **Office hours:** How do you schedule office hours with Dr. Fagan?
+4. **Prerequisites:** Name one prerequisite for your course (2156 or 2157).
+5. **Grading:** What is the minimum grade required in both lecture and lab to pass the course?
+6. **Assignments:** Where are all assignments submitted?
+7. **Late work:** What is the policy on late homework?
+8. **Lab tools:** What must you bring to lab?
+9. **Academic integrity:** Name one type of academic dishonesty prohibited by the UNC Charlotte Code of Student Academic Integrity.
+10. **Follow-up course:** Which course comes after this one?
+
+</details>
 
 </div>
 
 <div class="section-box" markdown>
 
 ## Lecture
+
+[Intro to MEGR 2156 (slides)](https://docs.google.com/presentation/d/18vpnJg0ufGkYm9ok3UT5kvAjL7RZ0xHyftrVI-Pmxzk/edit?usp=sharing): engineering as a profession, the ASME Code of Ethics, and how a design question differs from an analytical question.
+
+**Watch** (both by Tamer Shaheen)
+
+- [What do I do as a Mechanical Design Engineer?](https://www.youtube.com/watch?v=pX03H1oeyN0)
+- [How to Create an Engineering Portfolio](https://www.youtube.com/watch?v=n6vJL-m3QgU) (watch before you start A1)
 
 </div>
 
@@ -57,8 +91,8 @@ Read these sections before completing Part 1, Task B. You will need this vocabul
 
 #### Instructions
 
-1. Go to [github.com](https://github.com) and create a free account. Use your student email (@charlotte.edu) as the account email, or add it as a secondary verified email if you're reusing a personal account. This matters because GitHub's Student Developer Pack unlocks free private repos and other tools you may want later in your engineering coursework. It requires a verified school email on file.
-2. Follow the GitHub setup guide provided on the course page to create your MkDocs portfolio site and deploy it to GitHub Pages. [HERE](#)
+1. Go to [github.com](https://github.com) and create a free account. Use your student email (@charlotte.edu) as the account email, or add it as a secondary verified email if you're reusing a personal account. This matters because GitHub's [Student Developer Pack](https://education.github.com/pack) unlocks free private repos and other tools you may want later in your engineering coursework. It requires a verified school email on file.
+2. Follow the GitHub setup guide provided on the course page to create your MkDocs portfolio site and deploy it to GitHub Pages. [HERE](https://docs.google.com/document/d/1OWhxIkyjmpkl3nJ6bcTb9dC7gIdDd_W6jcYvHjoXOVI/edit?usp=sharing)
 3. Complete all three parts of this assignment directly on your live portfolio site. The deployed URL is your deliverable — not a submitted document.
 4. Place your portfolio URL on the course roster page linked [HERE](#).
 5. Read the grading standard at the end of this document before you begin.
@@ -165,5 +199,19 @@ Students will be graded on the specificity and rigor of their engineering reason
 | Part 3: Communicate | 15% | About Me section with professional introduction and "defend a decision" response |
 
 Students do not receive grade points for time spent. Time is tracked so you can reflect on where your effort went — it is part of building professional self-awareness, not a performance metric.
+
+</div>
+
+<div class="section-box" markdown>
+
+## Exam Prep
+
+### EPA1: Work, Energy, and Power
+
+Take this in Canvas. It counts toward your grade before the midterm, but do it this week to keep up with the lectures and assignments. A form of these questions will appear on the midterm.
+
+- Unlimited attempts, and Canvas keeps your highest score
+- No time limit
+- Questions come from the same *Machinery's Handbook* reading as A1
 
 </div>
