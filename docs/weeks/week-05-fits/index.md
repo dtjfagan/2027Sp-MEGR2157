@@ -26,6 +26,12 @@ As you continue to become a mechanical engineer you will need to be able to desi
 
 [Open the slides in a new tab](slides.html){ target="_blank" }
 
+**Links from the slides**
+
+- [Slide 25: elastic solutions notes, Brown University](https://www.brown.edu/Departments/Engineering/Courses/En1750/Notes/Elastic_Solutions/Elastic_Solutions.htm){ target="_blank" }
+- [Slide 25: press fit guide](https://www.hlc-metalparts.com/news/press-fit-a-comprehensive-guide-80325696.html){ target="_blank" }
+- [Slide 25: wheel hub example](https://www.indiamart.com/proddetail/customized-wheel-hub-19996817233.html){ target="_blank" }
+
 </div>
 
 <div class="section-box" markdown>

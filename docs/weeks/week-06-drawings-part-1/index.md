@@ -36,6 +36,14 @@ Good engineering drawings are the foundation of mechanical engineering design. T
 
 ## Lecture
 
+<iframe src="slides.html" title="Week 6 slides: Drawings Part 1" style="width: 100%; aspect-ratio: 960 / 588; border: 0; border-radius: 6px;" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+
+[Open the slides in a new tab](slides.html){ target="_blank" }
+
+**Links from the slides**
+
+- [Slide 20: isometric drawing exercises (same as the QR code)](https://qrco.de/bgDamq){ target="_blank" }
+
 </div>
 
 <div class="section-box" markdown>

@@ -28,6 +28,14 @@ In the previous week you enhanced your drawing skills to communicate a design to
 
 ## Lecture
 
+<iframe src="slides.html" title="Week 7 slides: Drawings Part 2" style="width: 100%; aspect-ratio: 960 / 588; border: 0; border-radius: 6px;" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+
+[Open the slides in a new tab](slides.html){ target="_blank" }
+
+**Links from the slides**
+
+- [Slide 15: common thread information, GD&T Basics](https://www.gdandtbasics.com/common-thread-information-diameters-pitch-and-threads-per-inch/){ target="_blank" }
+
 </div>
 
 <div class="section-box" markdown>
