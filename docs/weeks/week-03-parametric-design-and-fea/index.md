@@ -21,6 +21,10 @@ This week you learn about two major tools in engineering design, parametric desi
 
 ## Lecture
 
+<iframe src="slides.html" title="Week 3 slides: Parametric Design and FEA" style="width: 100%; aspect-ratio: 960 / 588; border: 0; border-radius: 6px;" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+
+[Open the slides in a new tab](slides.html){ target="_blank" }
+
 </div>
 
 <div class="section-box" markdown>
