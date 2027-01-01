@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 11: Pulleys (slides)</title>
+<style>
+*{margin:0}
+section img{display:block}
+html,body{height:100%;overflow:hidden;background:#123f2c}
+#view{position:absolute;left:0;right:0;top:0;bottom:48px;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#stage section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+#stage section{z-index:0;isolation:isolate}
+#stage section.off{display:none}
+#nav{position:absolute;left:0;right:0;bottom:0;height:48px;display:flex;align-items:center;justify-content:center;gap:12px;background:#2f6b4f;color:#fdfefb;font:500 16px Roboto,Arial,sans-serif}
+#nav button{min-width:44px;height:36px;padding:0 14px;border:1px solid #9fc4aa;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+#nav button:hover{background:#123f2c} #nav button:focus-visible{outline:3px solid #f0dfa6} #nav button:disabled{opacity:.45;cursor:default}
+#n{min-width:72px;text-align:center}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible}#nav{display:none}#view,#stage{position:static;transform:none!important;overflow:visible;height:auto}#stage section,#stage section.off{display:flex;position:relative;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.show{opacity:1!important}}
+</style>
+</head>
+<body>
+<div id="view"><div id="stage">
+<section id="s1"><img src="images/lecture-slide-01.jpg" alt="Modules: Belts and Pulleys. Figures: a 3D printer belt pulley and a belt driven motorcycle wheel." width="1920" height="1080"></section>
+<section id="s2"><img src="images/lecture-slide-02.jpg" alt="Objectives. Model the forces associated with a pulley on shaft secured with a keyway. Describe pulley fundamental terminology Analyze the forces of fundamental flexible forces static dynamic friction Analyze flexible belt forces with centrifugal forces" width="1920" height="1080"></section>
+<section id="s3"><img src="images/lecture-slide-03.jpg" alt="Is this flexible belt feasible?. Look at AS 568 - 273 rcs =&gt; 3.53 mm → size ⍴ = 1100 kg/m³ → material EDPM. https://www.allorings.com/O-Ring-AS568-Standard-Size-Chart" width="1920" height="1080"></section>
+<section id="s4"><img src="images/lecture-slide-04.jpg" alt="Flexible Belt Analysis: Static Force. First, let’s statically analyze the flexible belts. F1. F2. 2F. Note: When static F1 = F2 F1 + F2 = 2F → Eq (1)" width="1920" height="1080"></section>
+<section id="s5"><img src="images/lecture-slide-05.jpg" alt="Flexible Belt Analysis: Dynamic Force. Second, let’s dynamically analyze the flexible belts. F1. F2. 𝜏, ⍵. Note: When dynamic F1 ≠F2 , however eq(1) still holds. Furthermore, P = ⍵ r (F1-F2) → Eq(2) where F1&gt;F2" width="1920" height="1080"></section>
+<section id="s6"><img src="images/lecture-slide-06.jpg" alt="Flexible Belt Analysis: Stress. Thirdly, let’s model the stress of the flexible belts. F1. F2. 𝜏, ⍵. Since F1&gt; F2 we model only F1 σ = F1/A Where, σ is normal stress A is the x-sect. area of the belt. Sy &gt; σ * SF" width="1920" height="1080"></section>
+<section id="s7"><img src="images/lecture-slide-07.jpg" alt="Analysis the rope and friction. Third, let’s analyze the friction between the flexible belts and pulley. Note: F1/F2 = e^(μϴ) → Eq (3) μ, coeff. or friction ϴ, angle of wrap" width="1920" height="1080"></section>
+<section id="s8"><img src="images/lecture-slide-08.jpg" alt="Flexible Belt Analysis. Three equations so far: F1 + F2 = 2F → Eq (1) P = ⍵ r (F1-F2) → Eq (2) F1/F2 = e^(μϴ) → Eq (3). Obtained by research and calculations: Milling parameters: T = .2 Nm, ⍵ = 3300 rpms ~ 346 rad/s ∴ P ~ 70 W Pulley system design parameters: μ = .6, from rubber on steel ϴ = 180°" width="1920" height="1080"></section>
+<section id="s9"><img src="images/lecture-slide-09.jpg" alt="Common in Design, what to do?. Three equations so far: F1 + F2 = 2F → Eq (1) P = ⍵ r (F1-F2) → Eq (2) F1/F2 = e^(μϴ) → Eq (3). Knowns ⍵, P, μ, ϴ. unknowns F1, F2, F, r" width="1920" height="1080"></section>
+<section id="s10"><img src="images/lecture-slide-10.jpg" alt="Plot the Forces vs Pulley Radius. Equations: F2 = F1 e^(-μϴ) → Eq (4) F1 = (P/⍵r)(1- e^(-μϴ))^-1 → Eq (5) Sovable Now, F2 is solvable F = (F1+F2)/2 → Eq (6) Sovable. Physics (not modifiable) ⍵ = 3300 rpms ~ 346 rad/s P ~ 70 W Pulley parameters (modifiable) μ = .6 ϴ = 180°. unknowns F1, F2, F,r" width="1920" height="1080"></section>
+<section id="s11"><img src="images/lecture-slide-11.jpg" alt="Step 1:Common Design Solutions. Research Other common solutions to the specific challenge. Choose dimensions Choose material To choose a flexible belt we need to understand the forces. So, guesstimate a rough pulley dimension from already proven designs. r ~ 25 - 50 mm. https://www.bantamtools.com/" width="1920" height="1080"></section>
+<section id="s12"><img src="images/lecture-slide-12.jpg" alt="Step 1: Plot the critical unknowns. Chart: Force 1 falls from 20 N to about 4 N and Force 2 from about 3 N to under 1 N as pulley radius grows from 0.010 to 0.049 m." width="1920" height="1080"></section>
+<section id="s13"><img src="images/lecture-slide-13.jpg" alt="Is the O’ring acceptable?. Compare the strength and stress,stiffness Tensile Strength for EDPM = 14 MPA Stress = F/A specifically F1/A. Physics (not modifiable) ⍵ = 3300 rpms ~ 346 rad/s P ~ 70 W Pulley parameters (modifiable) μ = .6 ϴ = 180°. unknowns F1, Fc,r. ⍴ = 1100 kg/m³ rsc = 3.53 mm. Module and Component Level Analysis" width="1920" height="1080"></section>
+<section id="s14"><img src="images/lecture-slide-14.jpg" alt="Analysis Not Discussed. Analysis not discussed but worth mentioning when selecting a pulley system Optimal speeds Pulley ratios modify speeds and torques Thermal behavior of flexible belts Center distances etc…" width="1920" height="1080"></section>
+<section id="s15"><img src="images/lecture-slide-15.jpg" alt="Have fun and Learn. Photograph of a brick campus building." width="1920" height="1080"></section>
+<section id="s16"><img src="images/lecture-slide-16.jpg" alt="Appendix" width="1920" height="1080"></section>
+<section id="s17"><img src="images/lecture-slide-17.jpg" alt="Flexible Belt Analysis. Obtained by research and calculations: Endmill parameters: 𝜏 = .2 Nm, ⍵ = 3300 rpms ~ 346 rad/s ∴ Pout ~ 70 W modulus elasticity of belt https://www.engineeringtoolbox.com/young-modulus-d_417.html" width="1920" height="1080"></section>
+<section id="s18"><img src="images/lecture-slide-18.jpg" alt="Theory of Flexible Belts. A rope is wrapped one and a half turns around a fixed round peg and holds up a block of weight W. The coefficient of static friction is 0.2. Find the range of pull P that keeps the block still." width="1920" height="1080"></section>
+<section id="s19"><img src="images/lecture-slide-19.jpg" alt="Flexible Belts. What pertinent information do we need? How can we derive a model knowing what we know about friction?" width="1920" height="1080"></section>
+<section id="s20"><img src="images/lecture-slide-20.jpg" alt="Analysis the rope and friction. Figure: rope over a curved surface with tensions T1 and T2, distributed normal force and distributed friction force." width="1920" height="1080"></section>
+<section id="s21"><img src="images/lecture-slide-21.jpg" alt="Analysis a small section of the rope. 𝜮 Fn = 0 -T sin(d𝛼/2) -T sin(d𝛼/2) - dT sin(d𝛼/2) + dN = 0 Approximate: sin(d𝛼/2) = d𝛼/2 Therefore, -&gt;T(d𝛼) - dT(d𝛼/2) + dN = 0 Neglect dT(d𝛼/2)" width="1920" height="1080"></section>
+<section id="s22"><img src="images/lecture-slide-22.jpg" alt="Analysis a small section of the rope. Therefore, T(d𝛼) = dN -- eq (1)" width="1920" height="1080"></section>
+<section id="s23"><img src="images/lecture-slide-23.jpg" alt="Analysis a small section of the rope. Now, 𝜮 Ft = 0 -T cos (d𝛼/2) +T cos(d𝛼/2) + dT cos(d𝛼/2) - dF = 0 Assume d𝛼/2 ~ 1 therefore, dT = dF -- eq (2)" width="1920" height="1080"></section>
+<section id="s24"><img src="images/lecture-slide-24.jpg" alt="Analysis a small section of the rope. Substitute eq (1) into eq (2) T(d𝛼) = dT/μ rearrange to get dT/T = μd𝛼 Integrate both sides: ln(T2/T1) = μ𝛼" width="1920" height="1080"></section>
+<section id="s25"><img src="images/lecture-slide-25.jpg" alt="Analysis a small section of the rope. T2= T1 e^(μ𝛼)" width="1920" height="1080"></section>
+<section id="s26"><img src="images/lecture-slide-26.jpg" alt="Now, model using centrifugal force. Equations: Fc = ⍴A(⍵r)^2 → eq(7) P = ⍵ r (F1-Fc)(1- e^(-μϴ)) → Eq (8) 2 equations, 4 unknowns What to do?. Physics (not modifiable) ⍵ = 3300 rpms ~ 346 rad/s P ~ 70 W Pulley parameters (modifiable) μ = .6 ϴ = 180°. unknowns F1, Fc, ⍴, A" width="1920" height="1080"></section>
+<section id="s27"><img src="images/lecture-slide-27.jpg" alt="Choose a possible O’ring. Chose a radius of the cross section Chose a material to obtain density. Look at AS 568 - 273 rcs =&gt; 3.53 mm → size ⍴ = 1100 kg/m³ → material EDPM. https://www.allorings.com/O-Ring-AS568-Standard-Size-Chart" width="1920" height="1080"></section>
+<section id="s28"><img src="images/lecture-slide-28.jpg" alt="Now, model using centrifugal force. Equations: Fc = ⍴A(⍵r)^2 → eq(7) Solvable P = ⍵ r (F1-Fc)(1- e^(-μϴ)) → Eq (8) Solvable F1 = (P/⍵ r)(1- e^(-μϴ))^-1 + Fc → Solvable. Physics (not modifiable) ⍵ = 3300 rpms ~ 346 rad/s P ~ 70 W Pulley parameters (modifiable) μ = .6 ϴ = 180°. unknowns F1, Fc,r. ⍴ = 1100 kg/m³ rsc = 3.53 mm" width="1920" height="1080"></section>
+<section id="s29"><img src="images/lecture-slide-29.jpg" alt="Forces on a keyway. Given the torque (T), rotational speed (ω), pulley radius (rₚ), and shaft radius (rₛ), design a square key for strength. You may not have all required information; therefore, clearly define reasonable assumptions. Focus on establishing the relationships between geometry, material properties, and the given parameters to justify your design.. shaft. Pulley. key and keyway" width="1920" height="1080"></section>
+</div></div>
+<div id="nav"><button id="prev" aria-label="Previous slide">Back</button><span id="n" aria-live="polite"></span><button id="next" aria-label="Next slide">Next</button><button id="full">Full screen</button></div>
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('#stage section')),i=0,$=function(x){return document.getElementById(x)};
+function frags(){return [].slice.call(S[i].querySelectorAll('.fragment'))}
+function show(k,all){i=Math.max(0,Math.min(S.length-1,k));S.forEach(function(s,x){s.classList.toggle('off',x!==i)});
+frags().forEach(function(f){f.classList.toggle('visible',!!all)});draw();try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+function draw(){$('n').textContent=(i+1)+' / '+S.length;$('prev').disabled=i===0;$('next').disabled=i===S.length-1&&!frags().some(function(f){return !f.classList.contains('visible')})}
+function next(){var f=frags().filter(function(f){return !f.classList.contains('visible')})[0];if(f){f.classList.add('visible');draw()}else if(i<S.length-1)show(i+1)}
+function prev(){var f=frags().filter(function(f){return f.classList.contains('visible')}).pop();if(f){f.classList.remove('visible');draw()}else if(i)show(i-1,true)}
+function fit(){var v=$('view'),k=Math.min(v.clientWidth/1920,v.clientHeight/1080);$('stage').style.transform='translate('+(v.clientWidth-1920*k)/2+'px,'+(v.clientHeight-1080*k)/2+'px) scale('+k+')'}
+$('next').onclick=next;$('prev').onclick=prev;$('view').onclick=next;
+var d=document.documentElement;if(!d.requestFullscreen)$('full').style.display='none';
+$('full').onclick=function(){document.fullscreenElement?document.exitFullscreen():d.requestFullscreen()};
+document.addEventListener('fullscreenchange',function(){$('full').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
+document.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k==='PageDown'||(k===' '&&e.target.tagName!=='BUTTON')){next();e.preventDefault()}else if(k==='ArrowLeft'||k==='PageUp'){prev();e.preventDefault()}else if(k==='Home')show(0);else if(k==='End')show(S.length-1,true);else if(k==='f')$('full').click()});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50){dx<0?next():prev();e.preventDefault()}},{passive:false});
+addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>

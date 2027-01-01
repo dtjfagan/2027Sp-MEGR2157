@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 5: Fits (slides)</title>
+<style>
+*{margin:0}
+section img{display:block}
+html,body{height:100%;overflow:hidden;background:#123f2c}
+#view{position:absolute;left:0;right:0;top:0;bottom:48px;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#stage section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+#stage section{z-index:0;isolation:isolate}
+#stage section.off{display:none}
+#nav{position:absolute;left:0;right:0;bottom:0;height:48px;display:flex;align-items:center;justify-content:center;gap:12px;background:#2f6b4f;color:#fdfefb;font:500 16px Roboto,Arial,sans-serif}
+#nav button{min-width:44px;height:36px;padding:0 14px;border:1px solid #9fc4aa;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+#nav button:hover{background:#123f2c} #nav button:focus-visible{outline:3px solid #f0dfa6} #nav button:disabled{opacity:.45;cursor:default}
+#n{min-width:72px;text-align:center}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible}#nav{display:none}#view,#stage{position:static;transform:none!important;overflow:visible;height:auto}#stage section,#stage section.off{display:flex;position:relative;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.show{opacity:1!important}}
+</style>
+</head>
+<body>
+<div id="view"><div id="stage">
+<section id="s1"><img src="images/lecture-slide-01.jpg" alt="Title slide. Fits. MEGR 2156." width="1920" height="1080"></section>
+<section id="s2"><img src="images/lecture-slide-02.jpg" alt="Learning Objectives. Understand the basic terminology of allowances and tolerances for fits. Calculate the force for a press fit. Use threading section to determine screw dimensions and their respected tolerances." width="1920" height="1080"></section>
+<section id="s3"><img src="images/lecture-slide-03.jpg" alt="Fit Classes. Clearance fit: internal member fits into the external member and always leaves a space or clearance between the parts; min clearance &gt; 0. Interference fit: internal member is larger than the external member such that there is always an actual interference of metal; max clearance ≤ 0. Transition fit: might result in either a clearance or interference fit condition; min clearance &lt; 0, max clearance &gt; 0. Line fit: limits of size are specified such that a clearance or surface contact may result; min clearance = 0, max clearance &gt; 0." width="1920" height="1080"></section>
+<section id="s4"><img src="images/lecture-slide-04.jpg" alt="Fit Class Example: What is the closest Running Sliding Fit class? Use the table below to systematically work through the problem. Blank table with columns shaft and hole and rows max limit, min limit, basic size, tolerance, MMC, LMC, max clearance, min clearance." width="1920" height="1080"></section>
+<section id="s5"><img src="images/lecture-slide-05.jpg" alt="Fit Class Example, Step 1. Part drawing with the shaft diameter circled: 0.250, plus .0000, minus .0010. ¼ in nominal shaft, .000 upper bounds, .001 lower bounds, therefore shaft tolerance = -.001." width="1920" height="1080"></section>
+<section id="s6"><img src="images/lecture-slide-06.jpg" alt="Fit Class Example, Step 2. Part drawing with the hole diameter circled: .2510, plus .0010, minus .0000. .251 hole, .001 upper bounds, .000 lower bounds, therefore hole tolerance = .001." width="1920" height="1080"></section>
+<section id="s7"><img src="images/lecture-slide-07.jpg" alt="Fit Class Example, Step 3. MMC, Max Material Condition, shown for the shaft, 0.250. Shaft: max size 0.250, min size 0.249, basic size 0.250, tolerance 0.001, MMC 0.250, LMC 0.249. Hole: max size 0.252, min size 0.251, basic size 0.250, tolerance 0.001, MMC 0.251, LMC 0.252. Max clearance = LMC hole minus LMC shaft = 0.003. Min clearance = MMC hole minus MMC shaft = 0.001." width="1920" height="1080"></section>
+<section id="s8"><img src="images/lecture-slide-08.jpg" alt="Fit Class Example, Step 3. MMC, Max Material Condition, shown for the hole, 0.251. Shaft: max size 0.250, min size 0.249, basic size 0.250, tolerance 0.001, MMC 0.250, LMC 0.249. Hole: max size 0.252, min size 0.251, basic size 0.250, tolerance 0.001, MMC 0.251, LMC 0.252. Max clearance = LMC hole minus LMC shaft = 0.003. Min clearance = MMC hole minus MMC shaft = 0.001." width="1920" height="1080"></section>
+<section id="s9"><img src="images/lecture-slide-09.jpg" alt="Fit Class Example, Step 3. LMC, Least Material Condition, shown for the shaft, 0.249. Shaft: max size 0.250, min size 0.249, basic size 0.250, tolerance 0.001, MMC 0.250, LMC 0.249. Hole: max size 0.252, min size 0.251, basic size 0.250, tolerance 0.001, MMC 0.251, LMC 0.252. Max clearance = LMC hole minus LMC shaft = 0.003. Min clearance = MMC hole minus MMC shaft = 0.001." width="1920" height="1080"></section>
+<section id="s10"><img src="images/lecture-slide-10.jpg" alt="Fit Class Example, Step 3. LMC, Least Material Condition, shown for the hole, 0.252. Shaft: max size 0.250, min size 0.249, basic size 0.250, tolerance 0.001, MMC 0.250, LMC 0.249. Hole: max size 0.252, min size 0.251, basic size 0.250, tolerance 0.001, MMC 0.251, LMC 0.252. Max clearance = LMC hole minus LMC shaft = 0.003. Min clearance = MMC hole minus MMC shaft = 0.001." width="1920" height="1080"></section>
+<section id="s11"><img src="images/lecture-slide-11.jpg" alt="Fit Class Example. Shaft: max size 0.250, min size 0.249, basic size 0.250, tolerance 0.001, MMC 0.250, LMC 0.249. Hole: max size 0.252, min size 0.251, basic size 0.250, tolerance 0.001, MMC 0.251, LMC 0.252. Max clearance = LMC hole minus LMC shaft = 0.003. Min clearance = MMC hole minus MMC shaft = 0.001. On Table 8, American National Standard Running and Sliding Fits, look at the closest matching clearances for the ¼ in. Which RC class is the closest?" width="1920" height="1080"></section>
+<section id="s12"><img src="images/lecture-slide-12.jpg" alt="Running and Sliding Fits. Open your Machinery’s Handbook to Table 8a, Classes RC 1 to RC 4. Use the row for nominal sizes 0.24 to 0.40 in. 32nd Edition, ANSI/ASME Standard Limits and Fits, pages 646 to 660." width="1920" height="1080"></section>
+<section id="s13"><img src="images/lecture-slide-13.jpg" alt="Running and Sliding Fits. Open your Machinery’s Handbook to Table 8b, Classes RC 5 to RC 9. Use the row for nominal sizes 0.24 to 0.40 in. 32nd Edition, ANSI/ASME Standard Limits and Fits, pages 646 to 660." width="1920" height="1080"></section>
+<section id="s14"><img src="images/lecture-slide-14.jpg" alt="Question. What is the appropriate fit class for parts that move at moderate surface speeds on accurate machinery? Use Standard Fits section. A. RC1. B. RC2. C. RC3. D. RC4. E. RC5. F. RC6." width="1920" height="1080"></section>
+<section id="s15"><img src="images/lecture-slide-15.jpg" alt="Question. What is the minimum diametrical clearance of a sliding fit to a .25 inch diameter shaft (in inches)? Use tables in Standard Fits section. A. 0.2. B. .0002. C. -0.6. D. .002. E. 0. F. Other." width="1920" height="1080"></section>
+<section id="s16"><img src="images/lecture-slide-16.jpg" alt="Fasteners: Nuts and Bolts. Photograph of assorted nuts, bolts and a wrench." width="1920" height="1080"></section>
+<section id="s17"><img src="images/lecture-slide-17.jpg" alt="Question. What is the distance across the flats on the head of a ½-13 standard hex bolt (in inches)? Use tables in the Bolts and Nuts section." width="1920" height="1080"></section>
+<section id="s18"><img src="images/lecture-slide-18.jpg" alt="Question. What is the smallest hole through which a 3/8-16 hex bolt will fit (i.e., max body size) in inches? Use tables in the Bolts and Nuts section." width="1920" height="1080"></section>
+<section id="s19"><img src="images/lecture-slide-19.jpg" alt="Question. What is the minimum spacing (in inches) of ½-13 hex bolts that will allow standard wrench clearance? Use tables in the Bolts and Nuts section." width="1920" height="1080"></section>
+<section id="s20"><img src="images/lecture-slide-20.jpg" alt="Question. What is an appropriate counterbore for the head of a ¼-20 socket head cap screw? Use tables in the Bolts and Nuts section and tables in Wrench Clearances." width="1920" height="1080"></section>
+<section id="s21"><img src="images/lecture-slide-21.jpg" alt="Screw Thread Systems: Threading. Unified national screw was adopted in 1948. Used in US, Canada, and Britain. Previously American Standard. Three common thread classes. Class 1: loosely fit, broad tolerances. Class 2: most common, closer fits and tolerances. Class 3: more precise, used for critical applications. The letter designation is either A, external threads, or B, internal threads." width="1920" height="1080"></section>
+<section id="s22"><img src="images/lecture-slide-22.jpg" alt="Screw Thread Systems. Standard method for designating screw thread: ¼ - 20 - UNC - 3A. ¼ is the nominal size, 20 is threads per inch, UNC is the thread designation, 3A is the thread class. Thread designations: UNC coarse, UNF fine, UNEF extra fine, UNS special." width="1920" height="1080"></section>
+<section id="s23"><img src="images/lecture-slide-23.jpg" alt="Question. What is the minor (root) diameter in inches of the thread on a standard 7/16 coarse thread? Use Unified Screw Thread tables." width="1920" height="1080"></section>
+<section id="s24"><img src="images/lecture-slide-24.jpg" alt="Question. How many threads per inch (TPI) does a #3 UNF screw have? Use Unified Screw Thread tables." width="1920" height="1080"></section>
+<section id="s25"><img src="images/lecture-slide-25.jpg" alt="Question. What is the pitch of #3 UNF screw? Use Unified Screw Thread tables." width="1920" height="1080"></section>
+<section id="s26"><img src="images/lecture-slide-26.jpg" alt="End." width="1920" height="1080"></section>
+</div></div>
+<div id="nav"><button id="prev" aria-label="Previous slide">Back</button><span id="n" aria-live="polite"></span><button id="next" aria-label="Next slide">Next</button><button id="full">Full screen</button></div>
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('#stage section')),i=0,$=function(x){return document.getElementById(x)};
+function frags(){return [].slice.call(S[i].querySelectorAll('.fragment'))}
+function show(k,all){i=Math.max(0,Math.min(S.length-1,k));S.forEach(function(s,x){s.classList.toggle('off',x!==i)});
+frags().forEach(function(f){f.classList.toggle('visible',!!all)});draw();try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+function draw(){$('n').textContent=(i+1)+' / '+S.length;$('prev').disabled=i===0;$('next').disabled=i===S.length-1&&!frags().some(function(f){return !f.classList.contains('visible')})}
+function next(){var f=frags().filter(function(f){return !f.classList.contains('visible')})[0];if(f){f.classList.add('visible');draw()}else if(i<S.length-1)show(i+1)}
+function prev(){var f=frags().filter(function(f){return f.classList.contains('visible')}).pop();if(f){f.classList.remove('visible');draw()}else if(i)show(i-1,true)}
+function fit(){var v=$('view'),k=Math.min(v.clientWidth/1920,v.clientHeight/1080);$('stage').style.transform='translate('+(v.clientWidth-1920*k)/2+'px,'+(v.clientHeight-1080*k)/2+'px) scale('+k+')'}
+$('next').onclick=next;$('prev').onclick=prev;$('view').onclick=next;
+var d=document.documentElement;if(!d.requestFullscreen)$('full').style.display='none';
+$('full').onclick=function(){document.fullscreenElement?document.exitFullscreen():d.requestFullscreen()};
+document.addEventListener('fullscreenchange',function(){$('full').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
+document.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k==='PageDown'||(k===' '&&e.target.tagName!=='BUTTON')){next();e.preventDefault()}else if(k==='ArrowLeft'||k==='PageUp'){prev();e.preventDefault()}else if(k==='Home')show(0);else if(k==='End')show(S.length-1,true);else if(k==='f')$('full').click()});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50){dx<0?next():prev();e.preventDefault()}},{passive:false});
+addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>

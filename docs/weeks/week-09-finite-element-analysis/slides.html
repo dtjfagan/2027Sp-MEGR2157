@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 9: Finite Element Analysis (slides)</title>
+<style>
+*{margin:0}
+section img{display:block}
+html,body{height:100%;overflow:hidden;background:#123f2c}
+#view{position:absolute;left:0;right:0;top:0;bottom:48px;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#stage section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+#stage section{z-index:0;isolation:isolate}
+#stage section.off{display:none}
+#nav{position:absolute;left:0;right:0;bottom:0;height:48px;display:flex;align-items:center;justify-content:center;gap:12px;background:#2f6b4f;color:#fdfefb;font:500 16px Roboto,Arial,sans-serif}
+#nav button{min-width:44px;height:36px;padding:0 14px;border:1px solid #9fc4aa;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+#nav button:hover{background:#123f2c} #nav button:focus-visible{outline:3px solid #f0dfa6} #nav button:disabled{opacity:.45;cursor:default}
+#n{min-width:72px;text-align:center}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible}#nav{display:none}#view,#stage{position:static;transform:none!important;overflow:visible;height:auto}#stage section,#stage section.off{display:flex;position:relative;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.show{opacity:1!important}}
+</style>
+</head>
+<body>
+<div id="view"><div id="stage">
+<section id="s1"><img src="images/lecture-slide-01.jpg" alt="FEA - Finite Element Analysis FEM - Finite Element Method. Figures: a motor bracket model and its stress plot." width="1920" height="1080"></section>
+<section id="s2"><img src="images/lecture-slide-02.jpg" alt="Objectives. Exposure to the fundamentals of Finite Element Method theory and Finite Element Analysis Applications Discuss the different FEA studies engineers conduct Identify the basic FEA workflow Discuss FEA terminology Demonstrate a practical example of FEA" width="1920" height="1080"></section>
+<section id="s3"><img src="images/lecture-slide-03.jpg" alt="Why FEA?. To prototype and physically test can be extremely expensive and time consuming. For this reason, finite element methods were developed to virtually test a component and/or system in different modalities from solid mechanics to computational fluid design to heat transfer to many more." width="1920" height="1080"></section>
+<section id="s4"><img src="images/lecture-slide-04.jpg" alt="What is FEA?. FEA splices a structure into several elements (pieces of the structure). Then reconnects elements at “nodes” as if nodes were pins or drops of glue that hold elements together. This process results in a set of simultaneous algebraic equations." width="1920" height="1080"></section>
+<section id="s5"><img src="images/lecture-slide-05.jpg" alt="What is FEA?. A numerical method Traditionally, a branch of Solid Mechanics Nowadays, a commonly used method for multiphysics problems. Click HERE for resource. Click HERE for resource" width="1920" height="1080"></section>
+<section id="s6"><img src="images/lecture-slide-06.jpg" alt="Mesh. The finite element mesh is used to subdivide the CAD model into smaller domains called elements, over which a set of equations are solved. (Think of a 3D net). Line Element. Tri Element. Quad Element. Surface Elements. Solid Elements" width="1920" height="1080"></section>
+<section id="s7"><img src="images/lecture-slide-07.jpg" alt="Exact Solution vs. FEA. L. b. h. P. What is the displacement at the end of the beam with using the parameters below?. L. b. h. P. Exact Solution. FEA w/ Solid elements. FEA w/ linear elements. Small portion of the Math" width="1920" height="1080"></section>
+<section id="s8"><img src="images/lecture-slide-08.jpg" alt="Understanding the FEM. [Video: http://www.youtube.com/watch?v=GHjopp47vvQ]" width="1920" height="1080"></section>
+<section id="s9"><img src="images/lecture-slide-09.jpg" alt="Different FEA Studies. Icons: static stress, modal frequencies, electronics cooling, thermal, thermal stress, structural buckling, nonlinear static stress, quasi-static event simulation, dynamic event simulation, shape optimization, injection molding simulation." width="1920" height="1080"></section>
+<section id="s10"><img src="images/lecture-slide-10.jpg" alt="FEA Workflow. Geometry. Material. Finite Element Mesh. Boundary Conditions. Computation. Data Interpretation. Error Estimation. Design Optimization. Preprocessing. Post processing. Outer loop. Inner loop" width="1920" height="1080"></section>
+<section id="s11"><img src="images/lecture-slide-11.jpg" alt="Motor Bracket: Start with Exact Solution. Goals SF factor &gt; 3 increase strength/weight increase stiffness/weight max deflection = .25 mm. Restrictions loads bolt patterns. Let’s see how engineers can use Finite Element Modeling to improve/fine tune a component.. Initial Design Material: ABS" width="1920" height="1080"></section>
+<section id="s12"><img src="images/lecture-slide-12.jpg" alt="1.a) Initial Design. Apply loads Apply constraints Default Elements size and shape. M = 2.3 Nm. fully constrained holes" width="1920" height="1080"></section>
+<section id="s13"><img src="images/lecture-slide-13.jpg" alt="1.a) Initial Analysis. Current SF = 15 Max Stress = 3 kPa def = 1.73 E-4 mm mass = 107.3 g" width="1920" height="1080"></section>
+<section id="s14"><img src="images/lecture-slide-14.jpg" alt="1.b) Convergence Test. Same loads Same constraints Modify the elements size or shape" width="1920" height="1080"></section>
+<section id="s15"><img src="images/lecture-slide-15.jpg" alt="1.b) Convergence Test. Current SF = 15 Max Stress = 3 kPa def = 1.75 E-4 mm mass = 107.3 g" width="1920" height="1080"></section>
+<section id="s16"><img src="images/lecture-slide-16.jpg" alt="Convergence check?. 1.a Initial Mesh SF = 15 Max Stress = 3 kPa def = 1.73 E-4 mm mass = 107.3 kg. 1.b Modified Mesh SF = 15 Max Stress = 3 kPa def = 1.75 E-4 mm mass = 107.3 kg. Check 2(|xf - xi|)/(xi+xf)) xf is the final xi is the initial SF = 0% Max Stress = 0% def = 1.1% Convergence Achieved!!" width="1920" height="1080"></section>
+<section id="s17"><img src="images/lecture-slide-17.jpg" alt="2.a) Modified Motor Bracket. Same Load Same constraints Modified the thickness: from 21 mm to 1 mm" width="1920" height="1080"></section>
+<section id="s18"><img src="images/lecture-slide-18.jpg" alt="2.a) Initial Analysis. Current SF = 15 Max Stress = 374 kPa def =.346 mm mass = 6.35 g" width="1920" height="1080"></section>
+<section id="s19"><img src="images/lecture-slide-19.jpg" alt="2.b) Modified Motor Bracket. Same Load Same Geometry Decreases the element size" width="1920" height="1080"></section>
+<section id="s20"><img src="images/lecture-slide-20.jpg" alt="2.b) Convergence Test. Current SF = 15 Max Stress = 460 kPa def =.357 mm mass = 6.35 g" width="1920" height="1080"></section>
+<section id="s21"><img src="images/lecture-slide-21.jpg" alt="2. Convergence check?. 1.a Initial Mesh SF = 15 Max Stress = 374 kPa def =.346 mm. 1.b Modified Mesh SF = 15 Max Stress = 460 kPa def =.357 mm. Check 2(|xf - xi|)/(xi+xf)) xf is the final xi is the initial SF = 0% Max Stress = 20% def = 3.1% Convergence NOT Achieved!! However, both analysis indicate deflection is &gt; .25 mm and converge" width="1920" height="1080"></section>
+<section id="s22"><img src="images/lecture-slide-22.jpg" alt="3.a) Tri design. added triangular shapes to the sides same load same constraints default mesh" width="1920" height="1080"></section>
+<section id="s23"><img src="images/lecture-slide-23.jpg" alt="3.a) Initial Analysis. Current SF = 15 Max Stress = 71 kPa def = .012 mm mass = 12.75 g" width="1920" height="1080"></section>
+<section id="s24"><img src="images/lecture-slide-24.jpg" alt="3.b) Tri design: Convergence Test. same load same constraints smaller elements in mesh" width="1920" height="1080"></section>
+<section id="s25"><img src="images/lecture-slide-25.jpg" alt="3.b) Convergence Test. Current SF = 15 Max Stress = 92 kPa def = .012 mm mass = 12.75 g" width="1920" height="1080"></section>
+<section id="s26"><img src="images/lecture-slide-26.jpg" alt="Convergence check?. 1.a Initial Mesh SF = 15 Max Stress = 71 kPa def =.012 mm. 1.b Modified Mesh SF = 15 Max Stress = 92 kPa def =.012 mm. Check 2(|xf - xi|)/(xi+xf)) xf is the final xi is the initial SF = 0% Max Stress = 20% def = 0% Convergence NOT Achieved!! Let’s decrease the mesh to see if the results start to converge" width="1920" height="1080"></section>
+<section id="s27"><img src="images/lecture-slide-27.jpg" alt="3.c) Tri design: Convergence Test II. same load same constraints smaller elements in mesh To many elements would need to use adaptive meshing. For this class try different meshes, experiment" width="1920" height="1080"></section>
+<section id="s28"><img src="images/lecture-slide-28.jpg" alt="3.c) Convergence Test II. Current SF = 15 Max Stress = 121 kPa def = .013 mm mass = 12.75 g" width="1920" height="1080"></section>
+<section id="s29"><img src="images/lecture-slide-29.jpg" alt="Convergence check?. 1.a Initial Mesh SF = 15 Max Stress = 121 kPa def =.013 mm. 1.b Modified Mesh SF = 15 Max Stress = 92 kPa def =.012 mm. Check 2(|xf - xi|)/(xi+xf)) xf is the final xi is the initial SF = 0% Max Stress = 20% def = 8% Convergence NOT Achieved!! DIMINiSHING RETURNS Possible Changes: change loading change constraints" width="1920" height="1080"></section>
+<section id="s30"><img src="images/lecture-slide-30.jpg" alt="Hollow out material where material is not needed Add more material where material is needed. Round edges. Strategies. Material Not Needed" width="1920" height="1080"></section>
+<section id="s31"><img src="images/lecture-slide-31.jpg" alt="Possible Design Alternatives. Figures: three motor brackets with triangular sides and different material cut away." width="1920" height="1080"></section>
+<section id="s32"><img src="images/lecture-slide-32.jpg" alt="4.a) Lightweight Design I. Current SF = 15 Max Stress = 77 kPa def = .012 mm mass = 10.575 g" width="1920" height="1080"></section>
+<section id="s33"><img src="images/lecture-slide-33.jpg" alt="Questions. Exposure to the fundamental of Finite Element Method theory and Finite element Analysis Application Discuss the different FEA studies engineers conduct Identify the basic FEA workflow Discuss FEA terminology Demonstrate a practical example of FEA strategies tactics" width="1920" height="1080"></section>
+</div></div>
+<div id="nav"><button id="prev" aria-label="Previous slide">Back</button><span id="n" aria-live="polite"></span><button id="next" aria-label="Next slide">Next</button><button id="full">Full screen</button></div>
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('#stage section')),i=0,$=function(x){return document.getElementById(x)};
+function frags(){return [].slice.call(S[i].querySelectorAll('.fragment'))}
+function show(k,all){i=Math.max(0,Math.min(S.length-1,k));S.forEach(function(s,x){s.classList.toggle('off',x!==i)});
+frags().forEach(function(f){f.classList.toggle('visible',!!all)});draw();try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+function draw(){$('n').textContent=(i+1)+' / '+S.length;$('prev').disabled=i===0;$('next').disabled=i===S.length-1&&!frags().some(function(f){return !f.classList.contains('visible')})}
+function next(){var f=frags().filter(function(f){return !f.classList.contains('visible')})[0];if(f){f.classList.add('visible');draw()}else if(i<S.length-1)show(i+1)}
+function prev(){var f=frags().filter(function(f){return f.classList.contains('visible')}).pop();if(f){f.classList.remove('visible');draw()}else if(i)show(i-1,true)}
+function fit(){var v=$('view'),k=Math.min(v.clientWidth/1920,v.clientHeight/1080);$('stage').style.transform='translate('+(v.clientWidth-1920*k)/2+'px,'+(v.clientHeight-1080*k)/2+'px) scale('+k+')'}
+$('next').onclick=next;$('prev').onclick=prev;$('view').onclick=next;
+var d=document.documentElement;if(!d.requestFullscreen)$('full').style.display='none';
+$('full').onclick=function(){document.fullscreenElement?document.exitFullscreen():d.requestFullscreen()};
+document.addEventListener('fullscreenchange',function(){$('full').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
+document.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k==='PageDown'||(k===' '&&e.target.tagName!=='BUTTON')){next();e.preventDefault()}else if(k==='ArrowLeft'||k==='PageUp'){prev();e.preventDefault()}else if(k==='Home')show(0);else if(k==='End')show(S.length-1,true);else if(k==='f')$('full').click()});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50){dx<0?next():prev();e.preventDefault()}},{passive:false});
+addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>

@@ -22,6 +22,10 @@ As you continue to become a mechanical engineer you will need to be able to desi
 
 ## Lecture
 
+<iframe src="slides.html" title="Week 5 slides: Fits" style="width: 100%; aspect-ratio: 960 / 588; border: 0; border-radius: 6px;" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+
+[Open the slides in a new tab](slides.html){ target="_blank" }
+
 </div>
 
 <div class="section-box" markdown>

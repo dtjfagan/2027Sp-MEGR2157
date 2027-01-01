@@ -21,6 +21,19 @@
 
 ## Lecture
 
+<iframe src="slides.html" title="Week 12 slides: Lead Screw" style="width: 100%; aspect-ratio: 960 / 588; border: 0; border-radius: 6px;" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+
+[Open the slides in a new tab](slides.html){ target="_blank" }
+
+**Links and videos from the slides**
+
+- [Slide 9: lead screw and copper nut](https://www.amazon.com/ReliaBot-200mm-Copper-Thread-Printer/dp/B07B63CVSJ/){ target="_blank" }
+- [Slide 11: Roton Acme screws and nuts](https://www.roton.com/family/acme-right-screws-and-nuts-7059285/){ target="_blank" }
+- [Slide 12: difference between screw pitch and lead](https://www.thomsonlinear.com/en/support/tips/difference-between-screw-pitch-and-lead){ target="_blank" }
+- [Slide 24: parametric lead screw design](http://web.mit.edu/imoyer/www/portfolio/parametric/index.html){ target="_blank" }
+- [Slide 24: power threads notes](http://faculty.mercer.edu/jenkins_he/documents/MAE322PowerThreads.pdf){ target="_blank" }
+- [Slide 24: screw stresses notes](http://portal.ku.edu.tr/~cbasdogan/Courses/MDesign/course_notes/ScrewStresses.pdf){ target="_blank" }
+
 </div>
 
 <div class="section-box" markdown>

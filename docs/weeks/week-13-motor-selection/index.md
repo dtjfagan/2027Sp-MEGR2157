@@ -26,6 +26,18 @@ This week we will discuss how mechanical engineers begin to specify motors for t
 
 ## Lecture
 
+<iframe src="slides.html" title="Week 13 slides: Motor Selection" style="width: 100%; aspect-ratio: 960 / 588; border: 0; border-radius: 6px;" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+
+[Open the slides in a new tab](slides.html){ target="_blank" }
+
+**Links and videos from the slides**
+
+- [Slide 2: Nema 17 stepper motors](https://www.moonsindustries.com/series/nema-17-standard-hybrid-stepper-motors-b020105){ target="_blank" }
+- [Slides 3, 15 and 17: EC-i 52 speed torque calculations](https://docs.google.com/spreadsheets/d/176FhwS55u49W6yKXPzfS6RWH5Q0xldArhrtUtS2tAQE/edit?usp=sharing){ target="_blank" }
+- [Slides 3, 5, 6, 15 and 16: maxon motor page](https://www.maxonmotor.com/maxon/view/product/motor/dcmotor/re/re25/118749){ target="_blank" }
+- [Slide 17: maxon DC and EC motor key information](https://www.maxongroup.com/medias/sys_master/8804419338270.pdf?attachment=true){ target="_blank" }
+- [Slide 17 video: brushed DC motor speed torque curve](https://www.youtube.com/watch?v=pxtRlKs0pAg){ target="_blank" }
+
 </div>
 
 <div class="section-box" markdown>

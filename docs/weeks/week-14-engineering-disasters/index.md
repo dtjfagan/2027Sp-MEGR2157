@@ -52,6 +52,20 @@ We will have three guest speakers discussing their personal journey in engineeri
 
 ## Lecture
 
+<iframe src="slides.html" title="Week 14 slides: Engineering Disasters" style="width: 100%; aspect-ratio: 960 / 588; border: 0; border-radius: 6px;" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+
+[Open the slides in a new tab](slides.html){ target="_blank" }
+
+**Links and videos from the slides**
+
+- [NSPE Code of Ethics](https://www.nspe.org/resources/ethics/code-ethics){ target="_blank" }
+- [National Society of Professional Engineers](https://en.wikipedia.org/wiki/National_Society_of_Professional_Engineers){ target="_blank" }
+- [Deepwater Horizon oil spill](https://www.britannica.com/event/Deepwater-Horizon-oil-spill){ target="_blank" }
+- [Titan submersible](https://www.bbc.com/news/articles/cdeg7y4171xo){ target="_blank" }
+- [Hyatt Regency walkway collapse](https://interestingengineering.com/culture/understanding-hyatt-regency-walkway-collapse){ target="_blank" }
+- [2005 levee failures in Greater New Orleans](https://en.wikipedia.org/wiki/2005_levee_failures_in_Greater_New_Orleans){ target="_blank" }
+- [Boeing 737 Max door plug](https://www.vox.com/2024/1/8/24030677/boeing-alaska-airlines-plane-737-max-door-plug){ target="_blank" }
+
 </div>
 
 <div class="section-box" markdown>

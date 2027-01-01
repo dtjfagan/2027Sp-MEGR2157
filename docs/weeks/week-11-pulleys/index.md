@@ -30,6 +30,16 @@ This week you will be learning how to start to design a pulley system. The first
 
 ## Lecture
 
+<iframe src="slides.html" title="Week 11 slides: Pulleys" style="width: 100%; aspect-ratio: 960 / 588; border: 0; border-radius: 6px;" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+
+[Open the slides in a new tab](slides.html){ target="_blank" }
+
+**Links and videos from the slides**
+
+- [Slides 3 and 27: AS568 O ring size chart](https://www.allorings.com/O-Ring-AS568-Standard-Size-Chart){ target="_blank" }
+- [Slide 11: Bantam Tools](https://www.bantamtools.com/){ target="_blank" }
+- [Slide 17: modulus of elasticity values](https://www.engineeringtoolbox.com/young-modulus-d_417.html){ target="_blank" }
+
 </div>
 
 <div class="section-box" markdown>

@@ -30,6 +30,14 @@ This week we will be discussing how to do a preliminary design of a gearbox and 
 
 ## Lecture
 
+<iframe src="slides.html" title="Week 10 slides: Gears" style="width: 100%; aspect-ratio: 960 / 588; border: 0; border-radius: 6px;" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+
+[Open the slides in a new tab](slides.html){ target="_blank" }
+
+**Links and videos from the slides**
+
+- [Slide 7 video: Fellows Gear Shaper, The Art of Generating Gears](https://www.youtube.com/watch?v=A3X8cuJKyns){ target="_blank" }
+
 </div>
 
 <div class="section-box" markdown>

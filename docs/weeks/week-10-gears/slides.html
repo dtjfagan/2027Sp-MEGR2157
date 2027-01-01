@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 10: Gears (slides)</title>
+<style>
+*{margin:0}
+section img{display:block}
+html,body{height:100%;overflow:hidden;background:#123f2c}
+#view{position:absolute;left:0;right:0;top:0;bottom:48px;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#stage section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+#stage section{z-index:0;isolation:isolate}
+#stage section.off{display:none}
+#nav{position:absolute;left:0;right:0;bottom:0;height:48px;display:flex;align-items:center;justify-content:center;gap:12px;background:#2f6b4f;color:#fdfefb;font:500 16px Roboto,Arial,sans-serif}
+#nav button{min-width:44px;height:36px;padding:0 14px;border:1px solid #9fc4aa;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+#nav button:hover{background:#123f2c} #nav button:focus-visible{outline:3px solid #f0dfa6} #nav button:disabled{opacity:.45;cursor:default}
+#n{min-width:72px;text-align:center}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible}#nav{display:none}#view,#stage{position:static;transform:none!important;overflow:visible;height:auto}#stage section,#stage section.off{display:flex;position:relative;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.show{opacity:1!important}}
+</style>
+</head>
+<body>
+<div id="view"><div id="stage">
+<section id="s1"><img src="images/lecture-slide-01.jpg" alt="Designing a Gearbox: Shafts, Gears &amp; Journals. MEGR 2156" width="1920" height="1080"></section>
+<section id="s2"><img src="images/lecture-slide-02.jpg" alt="Questions: Spend 5 minutes answering. Prior Knowledge: What do you already know about gears and how they work to transmit motion or power? Points of Confusion: What aspects of gears or gear trains are unclear or confusing to you (e.g., tooth geometry, gear ratios, or contact forces)? Applications: Where do you see gears being used in real-world applications? Think beyond vehicles, what other systems or products rely on gears? Design Perspective: When designing or selecting gears, what factors do you think are most important to consider (e.g., torque, speed, material, alignment, or type of gear)? Analysis and Selection: Why is it important for engineers to analyze the loads, stresses, and deflections in gear teeth when designing a gear system?" width="1920" height="1080"></section>
+<section id="s3"><img src="images/lecture-slide-03.jpg" alt="Learning Objectives. Design the material and geometry of a rotating shaft under torsion Gain an understanding the loads on a gear train: power, torque, force,speed Apply parameters to design a journal bearing" width="1920" height="1080"></section>
+<section id="s4"><img src="images/lecture-slide-04.jpg" alt="Design Shafts (Imperial Units). What should be the diameter (inches) of a power-transmission to transmit 10 horsepower if the shaft is to make 150 revolutions per minute? Assume shaft’s shear yield strength is 4000 psi. For power-transmission this includes the safety factor and the fatigue limit strength. Use equations from Machinery’s Handbook on page 289. Be careful of units.. Parameters P =&gt; Power [HP] D =&gt; Diameter [inches] N =&gt; Rotational Speed [rpm]" width="1920" height="1080"></section>
+<section id="s5"><img src="images/lecture-slide-05.jpg" alt="Design Shafts (SI units). What should be the diameter of a power-transmitting shaft to transmit 150kW at 500 rpm? Assume shaft’s shear yield strength is 28 MPa. For power-transmission this includes the safety factor and the fatigue limit strength. Use equations from Machinery’s Handbook on page 291.. Parameters P =&gt; Power [kW] D =&gt; Diameter [mm] N =&gt; Rotational Speed [rpm]" width="1920" height="1080"></section>
+<section id="s6"><img src="images/lecture-slide-06.jpg" alt="Design Shafts. ** What power would a short shaft, 50 millimeters in diameter, transmit at 400 rpm? Assume shaft’s shear yield strength is 59 MPa. For short shaft this includes the safety factor and the fatigue limit strength. Use equations from Machinery’s Handbook on page 297." width="1920" height="1080"></section>
+<section id="s7"><img src="images/lecture-slide-07.jpg" alt="Fellows Gear Shaper: The Art of Generating Gears. [Video: http://www.youtube.com/watch?v=A3X8cuJKyns]. After video go to Gear Force Analysis" width="1920" height="1080"></section>
+<section id="s8"><img src="images/lecture-slide-08.jpg" alt="For power transfer, one desires smooth motion. Ratio of angular motion of drive and driven shafts are constant A rope connecting smooth drums satisfies this requirement Consider a spot on the rope. Power Transmission" width="1920" height="1080"></section>
+<section id="s9"><img src="images/lecture-slide-09.jpg" alt="The “spot” on the cable maps out an involute gear tooth form. Animated .gif courtesy Claudio Rocchini. Involute Gears. Provides constant speed Rolling, not sliding contact at the interface. Figure: two involute gear teeth in contact along the line of action." width="1920" height="1080"></section>
+<section id="s10"><img src="images/lecture-slide-10.jpg" alt="Gears are referred to by pitch diameter. Pitch diameter is measured at the point where the line of action intersects the line connecting the gear centers. Image courtesy Boston Gear – also see MH p2129. Gear Nomenclature" width="1920" height="1080"></section>
+<section id="s11"><img src="images/lecture-slide-11.jpg" alt="Gears are referred to by diametral pitch and pressure angle. Diametral pitch is the number of teeth per inch of pitch diameter Pressure angle is the angle between the line of action and the normal to the line connecting the centers of the gears. Image courtesy Boston Gear – also see MH p2129. Gear Nomenclature" width="1920" height="1080"></section>
+<section id="s12"><img src="images/lecture-slide-12.jpg" alt="Transmission of torque through gears results in a radial force pushing them apart. Fr = Ft (tan(ɑ)) &amp; Ft = 2T/d Fr = radial force ɑ = pressure angle Ft = tangential force T = torque d = pitch diameter. Design the bearing with radial force and rotational speed due to the structural loop connecting the gear centers which should be stiff and the center distance precise.. Gears: Force Analysis" width="1920" height="1080"></section>
+<section id="s13"><img src="images/lecture-slide-13.jpg" alt="Transmission of torque through gears results in a radial force pushing them apart. Fr = Ft (tan(ɑ)) &amp; Ft = 2T/d Fr = radial force ɑ = pressure angle Ft = tangential force T = torque d = pitch diameter. Design the bearing with radial force and rotational speed due to the structural loop connecting the gear centers which should be stiff and the center distance precise.. Gears: Force Analysis" width="1920" height="1080"></section>
+<section id="s14"><img src="images/lecture-slide-14.jpg" alt="Torque limits of a gear is determined by the bending strength of the teeth. Maximum moment occurs when tangential force is at maximum diameter Stress concentration at the root of the tooth must be considered Fatigue strength is the appropriate criterion since the load is cyclic. “Lewis Formula” is often used to estimate gear strength.. Extra: Gear Teeth: Stress Analysis Overview" width="1920" height="1080"></section>
+<section id="s15"><img src="images/lecture-slide-15.jpg" alt="Journal Bearings. Calculating P and V for a journal bearing. Projected area. Use the projected area and the applied load to calculate P for a journal bearing." width="1920" height="1080"></section>
+<section id="s16"><img src="images/lecture-slide-16.jpg" alt="Typical Journal Bearing Safe Use. Allowable P and V values in a design are primarily a function of material and lubrication, and not specific bearing design.. Chart of velocity against pressure: a flat material velocity limit, a PV = constant curve, and a vertical material strength limit." width="1920" height="1080"></section>
+<section id="s17"><img src="images/lecture-slide-17.jpg" alt="Typical Journal Bearing Safe Use. Bearing material limits: need to look at all three for now. Open your Machinery’s Handbook to Table 4, Application Limits, Sintered Metal and Nonmetallic Bearings, page 2440. Also Machinery’s Handbook, 29th edition, page 2361." width="1920" height="1080"></section>
+<section id="s18"><img src="images/lecture-slide-18.jpg" alt="Example: Selecting Material for a Journal Bearing. One inch diameter shaft running in a half inch long journal carrying a 10 lb load at 5,000 rpm.. Projected area" width="1920" height="1080"></section>
+<section id="s19"><img src="images/lecture-slide-19.jpg" alt="Example: Selecting Material for a Journal Bearing. One inch diameter shaft running in a half inch long journal carrying a 10 lb load at 5,000 rpm. P = F/A F = 10 lbf A = (.5 *1 ) in² P = 20 psi" width="1920" height="1080"></section>
+<section id="s20"><img src="images/lecture-slide-20.jpg" alt="Machinery’s Handbook- Bearing Materials. Using the table below and the three criteria calculated you can choose a suitable material. P = 20 psi V = 1309 fpm PV = 26180 psi-fpm The bearing material must be less than than the calculated numbers. For instance, Acetal will not work due to the PV is less than calculated.. Open your Machinery’s Handbook to Table 4, Application Limits, Sintered Metal and Nonmetallic Bearings, page 2440. Acetal row: 1000 psi, 1000 fpm, PV limit 3000." width="1920" height="1080"></section>
+<section id="s21"><img src="images/lecture-slide-21.jpg" alt="Machinery’s Handbook Bearing Materials. Using the table below and the three criteria calculated you can choose a suitable material. P = 20 psi V = 1309 fpm PV = 26180 psi-fpm Another instance that will work, Graphite (lubricated) because the calculated P, V, and PV are less the values in the table.. Open your Machinery’s Handbook to Table 4, Application Limits, Sintered Metal and Nonmetallic Bearings, page 2440. Graphite (lubricated) row: 600 psi, 2500 fpm, PV limit 150,000." width="1920" height="1080"></section>
+<section id="s22"><img src="images/lecture-slide-22.jpg" alt="Rules of Thumb for Bearing Materials. Bearing surfaces are generally better if they are of dissimilar material Steel and aluminum are a bad combination Steel and anodized aluminum are OK Bearing dimensions should be precise enough to avoid “hot spots” Lubrication is important, but . . . Do not oil nylon or most plastics" width="1920" height="1080"></section>
+<section id="s23"><img src="images/lecture-slide-23.jpg" alt="Some Solid Bearing Options. Porous bronze bushing. Rulon bushing. PTFE-lined bushing" width="1920" height="1080"></section>
+</div></div>
+<div id="nav"><button id="prev" aria-label="Previous slide">Back</button><span id="n" aria-live="polite"></span><button id="next" aria-label="Next slide">Next</button><button id="full">Full screen</button></div>
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('#stage section')),i=0,$=function(x){return document.getElementById(x)};
+function frags(){return [].slice.call(S[i].querySelectorAll('.fragment'))}
+function show(k,all){i=Math.max(0,Math.min(S.length-1,k));S.forEach(function(s,x){s.classList.toggle('off',x!==i)});
+frags().forEach(function(f){f.classList.toggle('visible',!!all)});draw();try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+function draw(){$('n').textContent=(i+1)+' / '+S.length;$('prev').disabled=i===0;$('next').disabled=i===S.length-1&&!frags().some(function(f){return !f.classList.contains('visible')})}
+function next(){var f=frags().filter(function(f){return !f.classList.contains('visible')})[0];if(f){f.classList.add('visible');draw()}else if(i<S.length-1)show(i+1)}
+function prev(){var f=frags().filter(function(f){return f.classList.contains('visible')}).pop();if(f){f.classList.remove('visible');draw()}else if(i)show(i-1,true)}
+function fit(){var v=$('view'),k=Math.min(v.clientWidth/1920,v.clientHeight/1080);$('stage').style.transform='translate('+(v.clientWidth-1920*k)/2+'px,'+(v.clientHeight-1080*k)/2+'px) scale('+k+')'}
+$('next').onclick=next;$('prev').onclick=prev;$('view').onclick=next;
+var d=document.documentElement;if(!d.requestFullscreen)$('full').style.display='none';
+$('full').onclick=function(){document.fullscreenElement?document.exitFullscreen():d.requestFullscreen()};
+document.addEventListener('fullscreenchange',function(){$('full').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
+document.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k==='PageDown'||(k===' '&&e.target.tagName!=='BUTTON')){next();e.preventDefault()}else if(k==='ArrowLeft'||k==='PageUp'){prev();e.preventDefault()}else if(k==='Home')show(0);else if(k==='End')show(S.length-1,true);else if(k==='f')$('full').click()});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50){dx<0?next():prev();e.preventDefault()}},{passive:false});
+addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>

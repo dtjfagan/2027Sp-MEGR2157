@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 14: Engineering Disasters (slides)</title>
+<style>
+*{margin:0}
+section img{display:block}
+html,body{height:100%;overflow:hidden;background:#123f2c}
+#view{position:absolute;left:0;right:0;top:0;bottom:48px;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#stage section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+#stage section{z-index:0;isolation:isolate}
+#stage section.off{display:none}
+#nav{position:absolute;left:0;right:0;bottom:0;height:48px;display:flex;align-items:center;justify-content:center;gap:12px;background:#2f6b4f;color:#fdfefb;font:500 16px Roboto,Arial,sans-serif}
+#nav button{min-width:44px;height:36px;padding:0 14px;border:1px solid #9fc4aa;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+#nav button:hover{background:#123f2c} #nav button:focus-visible{outline:3px solid #f0dfa6} #nav button:disabled{opacity:.45;cursor:default}
+#n{min-width:72px;text-align:center}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible}#nav{display:none}#view,#stage{position:static;transform:none!important;overflow:visible;height:auto}#stage section,#stage section.off{display:flex;position:relative;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.show{opacity:1!important}}
+</style>
+</head>
+<body>
+<div id="view"><div id="stage">
+<section id="s1"><img src="images/lecture-slide-01.jpg" alt="Engineering Disasters" width="1920" height="1080"></section>
+<section id="s2"><img src="images/lecture-slide-02.jpg" alt="Objectives. To develop an awareness of the ethics and broad impactfulness of engineering decisions. To summarize engineering disasters through the lense of ethics in the context of economic, environmental impacts and loss of life. To describe the societal engineering lessons learned in the form of policy changes, standard updates, or engineering design strategies." width="1920" height="1080"></section>
+<section id="s3"><img src="images/lecture-slide-03.jpg" alt="NSPE Code of Ethics for Engineers, Preamble. Read it at nspe.org/resources/ethics/code-ethics." width="1920" height="1080"></section>
+<section id="s4"><img src="images/lecture-slide-04.jpg" alt="Disaster: Hyatt Regency Kansas City Hotel. On July 17th 1981 the Hyatt Regency Kansas City Hotel walkway bridge collapsed killing 114 and injuring 216. Why? What happened? Who was involved? Who was at fault? What engineering lessons can be learned? What management lessons can be gleaned? What construction methods are rethought?. Photographs: the hotel and the collapsed walkway." width="1920" height="1080"></section>
+<section id="s5"><img src="images/lecture-slide-05.jpg" alt="Disaster: Greater New Orleans Levee Failure. On August 29th, 2005 due to Hurricane Katrina over 50 levees failed Destroying much of New Orleans. Why? What happened? Who was involved? Who was at fault? What engineering lessons can be learned? What management lessons can be gleaned?. Figure: cross section of New Orleans ground elevations between the river and the lake." width="1920" height="1080"></section>
+<section id="s6"><img src="images/lecture-slide-06.jpg" alt="Disaster: Space Shuttle Columbia disaster. On February 1st, 2003 as the Columbia Space Shuttle entered earth’s atmosphere the shuttle broke apart killing all crew members. Why? What happened? Who was involved? Who was at fault? What engineering lessons can be learned? What management lessons can be gleaned?. Photograph of the crew." width="1920" height="1080"></section>
+<section id="s7"><img src="images/lecture-slide-07.jpg" alt="Resources. https://www.nspe.org/resources/ethics/code-ethics https://en.wikipedia.org/wiki/National_Society_of_Professional_Engineers Randall W. Poston, Ph.D., P.E.1 and Jeffrey S. West, Ph.D., P.E.2 “Investigation of the Charlotte Motor Speedway Bridge Collapse” 2005 https://www.britannica.com/event/Deepwater-Horizon-oil-spill https://www.bbc.com/news/articles/cdeg7y4171xo - Titan Submersible https://interestingengineering.com/culture/understanding-hyatt-regency-walkway-collapse https://en.wikipedia.org/wiki/2005_levee_failures_in_Greater_New_Orleans https://www.vox.com/2024/1/8/24030677/boeing-alaska-airlines-plane-737-max-door-plug" width="1920" height="1080"></section>
+</div></div>
+<div id="nav"><button id="prev" aria-label="Previous slide">Back</button><span id="n" aria-live="polite"></span><button id="next" aria-label="Next slide">Next</button><button id="full">Full screen</button></div>
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('#stage section')),i=0,$=function(x){return document.getElementById(x)};
+function frags(){return [].slice.call(S[i].querySelectorAll('.fragment'))}
+function show(k,all){i=Math.max(0,Math.min(S.length-1,k));S.forEach(function(s,x){s.classList.toggle('off',x!==i)});
+frags().forEach(function(f){f.classList.toggle('visible',!!all)});draw();try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+function draw(){$('n').textContent=(i+1)+' / '+S.length;$('prev').disabled=i===0;$('next').disabled=i===S.length-1&&!frags().some(function(f){return !f.classList.contains('visible')})}
+function next(){var f=frags().filter(function(f){return !f.classList.contains('visible')})[0];if(f){f.classList.add('visible');draw()}else if(i<S.length-1)show(i+1)}
+function prev(){var f=frags().filter(function(f){return f.classList.contains('visible')}).pop();if(f){f.classList.remove('visible');draw()}else if(i)show(i-1,true)}
+function fit(){var v=$('view'),k=Math.min(v.clientWidth/1920,v.clientHeight/1080);$('stage').style.transform='translate('+(v.clientWidth-1920*k)/2+'px,'+(v.clientHeight-1080*k)/2+'px) scale('+k+')'}
+$('next').onclick=next;$('prev').onclick=prev;$('view').onclick=next;
+var d=document.documentElement;if(!d.requestFullscreen)$('full').style.display='none';
+$('full').onclick=function(){document.fullscreenElement?document.exitFullscreen():d.requestFullscreen()};
+document.addEventListener('fullscreenchange',function(){$('full').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
+document.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k==='PageDown'||(k===' '&&e.target.tagName!=='BUTTON')){next();e.preventDefault()}else if(k==='ArrowLeft'||k==='PageUp'){prev();e.preventDefault()}else if(k==='Home')show(0);else if(k==='End')show(S.length-1,true);else if(k==='f')$('full').click()});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50){dx<0?next():prev();e.preventDefault()}},{passive:false});
+addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>

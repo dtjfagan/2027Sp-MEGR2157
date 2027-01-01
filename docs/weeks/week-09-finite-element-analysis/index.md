@@ -27,6 +27,16 @@ This week students will learn more about the theory and application of Finite El
 
 ## Lecture
 
+<iframe src="slides.html" title="Week 9 slides: Finite Element Analysis" style="width: 100%; aspect-ratio: 960 / 588; border: 0; border-radius: 6px;" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+
+[Open the slides in a new tab](slides.html){ target="_blank" }
+
+**Links and videos from the slides**
+
+- [Slide 5: CFD example](https://www.flowgy.com/blog/why-is-cfd-technology-important-in-ent-practice){ target="_blank" }
+- [Slide 5: crash simulation example](https://www.mdpi.com/2411-9660/2/4/43){ target="_blank" }
+- [Slide 8 video: Understanding the Finite Element Method](https://www.youtube.com/watch?v=GHjopp47vvQ){ target="_blank" }
+
 </div>
 
 <div class="section-box" markdown>
