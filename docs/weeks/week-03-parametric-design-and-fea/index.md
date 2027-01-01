@@ -25,6 +25,34 @@ This week you learn about two major tools in engineering design, parametric desi
 
 [Open the slides in a new tab](slides.html){ target="_blank" }
 
+### SolidWorks Videos
+
+Watch these in order. They are screen recordings with no sound.
+
+**1. Enter parameters into SolidWorks (3:36)**
+
+<iframe src="https://www.youtube.com/embed/KiqGHTiaF5E" title="SolidWorks: entering parameters" style="width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px;" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+
+[Watch on YouTube](https://www.youtube.com/watch?v=KiqGHTiaF5E){ target="_blank" }
+
+**2. Apply parameters to a design (1:48)**
+
+<iframe src="https://www.youtube.com/embed/qO-1-ReRDak" title="SolidWorks: applying parameters" style="width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px;" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+
+[Watch on YouTube](https://www.youtube.com/watch?v=qO-1-ReRDak){ target="_blank" }
+
+**3. Finite element analysis: bar in tension (3:02)**
+
+<iframe src="https://www.youtube.com/embed/QRyZPY84dx4" title="SolidWorks: FEA bar in tension" style="width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px;" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+
+[Watch on YouTube](https://www.youtube.com/watch?v=QRyZPY84dx4){ target="_blank" }
+
+**4. Change the units of an FEA plot (1:02)**
+
+<iframe src="https://www.youtube.com/embed/8PFH7gkocZE" title="SolidWorks: change plot units" style="width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px;" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+
+[Watch on YouTube](https://www.youtube.com/watch?v=8PFH7gkocZE){ target="_blank" }
+
 </div>
 
 <div class="section-box" markdown>
