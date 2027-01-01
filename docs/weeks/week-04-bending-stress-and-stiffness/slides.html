@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 4: Bending Stress and Stiffness (slides)</title>
+<style>
+*{margin:0}
+section img{display:block}
+html,body{height:100%;overflow:hidden;background:#123f2c}
+#view{position:absolute;left:0;right:0;top:0;bottom:48px;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#stage section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+#stage section{z-index:0;isolation:isolate}
+#stage section.off{display:none}
+#nav{position:absolute;left:0;right:0;bottom:0;height:48px;display:flex;align-items:center;justify-content:center;gap:12px;background:#2f6b4f;color:#fdfefb;font:500 16px Roboto,Arial,sans-serif}
+#nav button{min-width:44px;height:36px;padding:0 14px;border:1px solid #9fc4aa;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+#nav button:hover{background:#123f2c} #nav button:focus-visible{outline:3px solid #f0dfa6} #nav button:disabled{opacity:.45;cursor:default}
+#n{min-width:72px;text-align:center}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible}#nav{display:none}#view,#stage{position:static;transform:none!important;overflow:visible;height:auto}#stage section,#stage section.off{display:flex;position:relative;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.show{opacity:1!important}}
+</style>
+</head>
+<body>
+<div id="view"><div id="stage">
+<section id="s1"><img src="images/lecture-slide-01.jpg" alt="Title slide. Sophomore Design, Week 4, Design for Bending Stress and Deflection." width="1920" height="1080"></section>
+<section id="s2"><img src="images/lecture-slide-02.jpg" alt="How would you affix a motor to a frame? Photographs of a frame and a motor. Discussion questions: 1. Where would you start? 2. What would you need to know? 3. What is the workflow? 4. What fundamental engineering principles apply? 5. What questions are we missing?" width="1920" height="1080"></section>
+<section id="s3"><img src="images/lecture-slide-03.jpg" alt="How would you start to design? Photographs of a cantilevered concrete building, steel beams and a jib crane. Discussion questions: How do you start the process? What fundamental engineering principles apply?" width="1920" height="1080"></section>
+<section id="s4"><img src="images/lecture-slide-04.jpg" alt="Objectives. 1. Design a cantilever beam for stress. 2. Design a cantilever beam for deflection. 3. Be able to compare design for stress vs deflection." width="1920" height="1080"></section>
+<section id="s5"><img src="images/lecture-slide-05.jpg" alt="Design specifications. Design a cantilever beam for strength and stiffness under a terminal end moment. Applied moment M: 2 in-lbf. Max deflection δ: less than 0.0125 in. Material ABS: yield strength 2.68 ksi, E = 0.16 × 10⁶ psi. Constraints: length L = 3 in, height h = 0.25 in. Objective: determine the minimum required base b using stress and stiffness analyses. Figure: a beam of length L fixed to a wall at the right, with moment M applied at the free end A, and a rectangular cross section of base b and height h." width="1920" height="1080"></section>
+<section id="s6"><img src="images/lecture-slide-06.jpg" alt="Step 1: Solve for b under stress. Design for max stress: σmax = Mc / I. M = 2 in-lbf, max yield strength 2.68 ksi, h = 0.25 in. Objective: solve for required width b. Figure: a beam of length L fixed to a wall at the right, with moment M applied at the free end A, and a rectangular cross section of base b and height h." width="1920" height="1080"></section>
+<section id="s7"><img src="images/lecture-slide-07.jpg" alt="Step 2: Solve for b under deflection. Design for max deflection: δmax = ML² / (2EI). M = 2 in-lbf, max deflection less than 0.0125 in, E = 0.16 × 10⁶ psi, L = 3 in, h = 0.25 in. Objective: solve for required width b. Figure: a beam of length L fixed to a wall at the right, with moment M applied at the free end A, and a rectangular cross section of base b and height h." width="1920" height="1080"></section>
+<section id="s8"><img src="images/lecture-slide-08.jpg" alt="Step 3: Compare the two values of b to determine the minimum b requirement. σmax = Mc / I and δmax = ML² / (2EI). Figure: a beam of length L fixed to a wall at the right, with moment M applied at the free end A, and a rectangular cross section of base b and height h." width="1920" height="1080"></section>
+<section id="s9"><img src="images/lecture-slide-09.jpg" alt="How to use Beam Stress and Deflection Tables. Open your Machinery’s Handbook to Table 1, Stresses and Deflections in Beams, Cases 10, 11 and 12 (fixed at one end), 32nd Edition, Beam Calculations, pages 256 to 274." width="1920" height="1080"></section>
+<section id="s10"><img src="images/lecture-slide-10.jpg" alt="Section title. More detailed description of problem." width="1920" height="1080"></section>
+</div></div>
+<div id="nav"><button id="prev" aria-label="Previous slide">Back</button><span id="n" aria-live="polite"></span><button id="next" aria-label="Next slide">Next</button><button id="full">Full screen</button></div>
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('#stage section')),i=0,$=function(x){return document.getElementById(x)};
+function frags(){return [].slice.call(S[i].querySelectorAll('.fragment'))}
+function show(k,all){i=Math.max(0,Math.min(S.length-1,k));S.forEach(function(s,x){s.classList.toggle('off',x!==i)});
+frags().forEach(function(f){f.classList.toggle('visible',!!all)});draw();try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+function draw(){$('n').textContent=(i+1)+' / '+S.length;$('prev').disabled=i===0;$('next').disabled=i===S.length-1&&!frags().some(function(f){return !f.classList.contains('visible')})}
+function next(){var f=frags().filter(function(f){return !f.classList.contains('visible')})[0];if(f){f.classList.add('visible');draw()}else if(i<S.length-1)show(i+1)}
+function prev(){var f=frags().filter(function(f){return f.classList.contains('visible')}).pop();if(f){f.classList.remove('visible');draw()}else if(i)show(i-1,true)}
+function fit(){var v=$('view'),k=Math.min(v.clientWidth/1920,v.clientHeight/1080);$('stage').style.transform='translate('+(v.clientWidth-1920*k)/2+'px,'+(v.clientHeight-1080*k)/2+'px) scale('+k+')'}
+$('next').onclick=next;$('prev').onclick=prev;$('view').onclick=next;
+var d=document.documentElement;if(!d.requestFullscreen)$('full').style.display='none';
+$('full').onclick=function(){document.fullscreenElement?document.exitFullscreen():d.requestFullscreen()};
+document.addEventListener('fullscreenchange',function(){$('full').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
+document.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k==='PageDown'||(k===' '&&e.target.tagName!=='BUTTON')){next();e.preventDefault()}else if(k==='ArrowLeft'||k==='PageUp'){prev();e.preventDefault()}else if(k==='Home')show(0);else if(k==='End')show(S.length-1,true);else if(k==='f')$('full').click()});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50){dx<0?next():prev();e.preventDefault()}},{passive:false});
+addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>
